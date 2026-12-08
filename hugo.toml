@@ -15,22 +15,10 @@ theme = "PaperMod"
   Content = "Two roads diverged in a wood, and I — I took the one less traveled by. And that has made all the difference."
 
 [[menu.main]]
-  identifier = "guides"
-  name = "Guides"
-  url = "/guides/"
-  weight = 10
-
-[[menu.main]]
   identifier = "projects"
   name = "Projects"
   url = "/projects/"
   weight = 20
-
-[[menu.main]]
-  identifier = "musings"
-  name = "Musings"
-  url = "/musings/"
-  weight = 30
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]
