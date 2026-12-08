@@ -5,4 +5,5 @@ draft: false
 ShowToc: false
 ---
 
-Write a short introduction about yourself, your background, and the topics you share on this site.
+{{< figure src="/images/downboy.jpeg" caption="Roger" align="center" >}}
+
