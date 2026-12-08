@@ -166,3 +166,8 @@ _site/
 .astro/
 EOF
 
+
+# macOS & Hugo temporary files
+.DS_Store
+**/.DS_Store
+.hugo_build.lock
