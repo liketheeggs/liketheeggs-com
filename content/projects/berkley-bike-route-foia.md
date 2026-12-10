@@ -117,9 +117,21 @@ Right after Council reportedly adopted the bike route in spring 2014, the City's
 
 ## 2015–2025: Complete Streets Law & "Unsigned" Network
 
+**Oct 2015 — Kipling & 11 Mile D11-1 sign removed (Oct 2012 → Oct 2015); zero DPW records** *(📷 Google Street View / 🔴 Gap / Omitted)*  
+Street View shows the MUTCD D11-1 'BIKE ROUTE' sign at Kipling Ave & W 11 Mile Rd standing in Oct 2012 and completely removed by Oct 2015—the tightest physical removal bracket in Berkley, with zero TCOs or DPW removal work orders produced.
+*Source: [Street View: Kipling & 11 Mile Present (Oct 2012)](https://www.google.com/maps/@42.4887019,-83.1865115,3a,45y,3h,90t/data=!3m7!1e1!3m5!1swJ7xda7XEJJoRnGuwd3AhA!2e0!5s20121001T000000) · [Street View: Kipling & 11 Mile Removed (Oct 2015)](https://www.google.com/maps/@42.4886744,-83.1864645,3a,45y,3h,90t/data=!3m7!1e1!3m5!1sKSGzlCTo4iUTawz3GuhhRA!2e0!5s20151001T000000) · [Street View: Edwards & Kenmore Removed (Oct 2016)](https://www.google.com/maps/@42.5057492,-83.1855187,3a,45y,100h,90t/data=!3m7!1e1!3m5!1s1aJgAPyxrSZrNTwgzkjKTA!2e0!5s20161001T000000)*
+
+**Nov 2016 — Lone 2014 Plan D11-1 sign installed at 3414 W Webster Rd (still standing Sep 2025)** *(📷 Google Street View)*  
+Street View confirms a standalone MUTCD D11-1 'BIKE ROUTE' sign was installed on the south (Berkley) ROW at 3414 W Webster Rd east of Griffith Ave between Oct 2012 and Nov 2016—and remains standing in Sep 2025—while 6 of 7 unique 2014 M-18-14 Decision Points were never signed.
+*Source: [Street View: 3414 W Webster Absent (Oct 2012)](https://www.google.com/maps/@42.5103869,-83.1897955,3a,45y,112h,90t/data=!3m7!1e1!3m5!1swhodTTQIQOV6GchhWU-4PA!2e0!5s20121001T000000) · [Street View: 3414 W Webster Installed (Nov 2016)](https://www.google.com/maps/@42.5103869,-83.1897955,3a,45y,112h,90t/data=!3m7!1e1!3m5!1sk_QuR1HhhgzB_5oZ_j43yQ!2e0!5s20161101T000000) · [Street View: 3414 W Webster Standing (Sep 2025)](https://www.google.com/maps/@42.5104145,-83.1897851,3a,45y,112h,90t/data=!3m7!1e1!3m5!1sidRUcdNwXRWdsS6EiJWU8g!2e0!5s20250901T000000)*
+
 **Mar 5, 2018 — Council enacts Complete Streets Ordinance (O-02-18)** *(🌐 Public Portal)*  
 City Council passed a binding Complete Streets law requiring street projects to follow a non-motorized network plan covering pathways, signage, and bike lanes.
 *Source: [Berkley City Code Ch. 106 Art. VI (Complete Streets)](https://library.municode.com/mi/berkley/codes/code_of_ordinances?nodeId=PTIICOOR_CH106STSIOTPUPL_ARTVICOST)*
+
+**Aug 2018 — All 6 legacy Scenic System D11-1 signs confirmed gone by Aug 2018** *(📷 Google Street View / 🔴 Gap / Omitted)*  
+By Aug 2018, the remaining four 2011 Scenic System D11-1 signs (Robina & Oxford, Kipling & Oxford, Rosemont & Mortenson, Harvard & Coolidge) were all physically removed—explaining why the March 2019 Downtown Master Plan labeled Berkley's network 'UNSIGNED.'
+*Source: [Street View: Robina & Oxford Removed (Aug 2018)](https://www.google.com/maps/@42.4928623,-83.1884772,3a,45y,15h,90t/data=!3m7!1e1!3m5!1sGU6ZuczNPHxALUk3oRNrmA!2e0!5s20180801T000000) · [Street View: Kipling & Oxford Removed (Aug 2018)](https://www.google.com/maps/@42.4934272,-83.1872345,3a,45y,98h,88t/data=!3m7!1e1!3m5!1ss7I9A-iXRL8Cy3RywTaVqg!2e0!5s20180801T000000) · [Street View: Rosemont & Mortenson Removed (Aug 2018)](https://www.google.com/maps/@42.5025266,-83.175243,3a,45y,115h,90t/data=!3m7!1e1!3m5!1sCHLu4-L0T_U2NKrpnZ_Pgw!2e0!5s20180801T000000)*
 
 **Jan 7, 2019 — Council approves Coolidge Hwy Road Diet trial with bike lanes** *(🌐 Public Portal)*  
 City Council approved a 24-month trial lane reconfiguration on Coolidge Highway (11 Mile to 12 Mile) adding painted bike lanes.
@@ -131,6 +143,10 @@ A key evidentiary anchor: the 2019 Downtown Master Plan states Berkley has about
 > *"There are approximately 14 miles of locally mapped bike links... without specific route signage."*
 
 *Source: [Downtown Berkley Master Plan.pdf, pp. 43, 44, 50](https://berkleymi.gov/Community%20Development/Downtown%20Berkley%20Master%20Plan.pdf#page=43)*
+
+**Sep 2019 — Coolidge Hwy 3-lane road diet & buffered bike lanes verified in Street View** *(📷 Google Street View)*  
+Street View confirms Coolidge Hwy shifted from 4 undivided travel lanes (Aug 2018) to a 3-lane road diet with buffered/striped bike lanes by Sep 2019 (maintained in Apr 2025), contrasting with the unsigned neighborhood Bike Route network.
+*Source: [Street View: Coolidge Pre-Road-Diet (Aug 2018)](https://www.google.com/maps/@42.4945221,-83.1836754,3a,75y,192h,90t/data=!3m7!1e1!3m5!1s040j9RXaoenPPIYHUvGqAQ!2e0!5s20180801T000000) · [Street View: Coolidge Bike Lanes (Sep 2019)](https://www.google.com/maps/@42.4944813,-83.1835668,3a,75y,192h,90t/data=!3m7!1e1!3m5!1sQw94v7Z1Uio00JjOlobi0A!2e0!5s20190901T000000) · [Street View: Coolidge Bike Lanes (Apr 2025)](https://www.google.com/maps/@42.4945015,-83.1835992,3a,75y,192h,90t/data=!3m7!1e1!3m5!1stGWL9qbHHVnoVzua42cJwg!2e0!5s20250401T000000)*
 
 **Nov 15, 2021 — Council adopts 2021 Master Plan (cites 2014 Bike Route & orders pathway plan)** *(🌐 Public Portal)*  
 City Council adopted the 2021 Master Plan, which lists '2014: Bike Route Recommendations to City Council' in Berkley's planning history and assigns DPW, Parks & Rec, and Community Development a high-priority task to build a community-wide pathway plan.
@@ -189,6 +205,7 @@ Four-part Michigan FOIA request filed Nov. 10 (logged Nov. 12; $104.87 estimate,
 - **Extraction & Page-Indexed Audit:** Preserved all raw productions as read-only exhibits, extracted searchable page-numbered text across 212 FOIA PDFs (6,130 pages across Batches 1–3) plus visual transcription of scanned map and MUTCD D11-1 signage pages, and verified every timeline entry against exact page citations.
 - **Public-Portal Archival Scrub:** Audited `berkleymi.gov`, `berkleymi.portal.civicclerk.com`, and Municode to map online vs. offline archive cutoffs and recover 13 publicly hosted records (2011–2026) omitted from Batch 1.
 - **Baseline Integration & Gap Matrix:** Reviewed the April 2026 BEAC Strava Metro/Felt map deck and cross-checked all four FOIA items against produced and public records.
+- **Historical Street View Visual Audit:** Inspected 2007–2025 Google Maps Street View timelines across 28 Berkley intersections and corridors, archiving 34 matched-angle photos showing 6 removed legacy D11-1 signs (2012–2018), 1 surviving sign at 3414 W Webster Rd, and 6/7 unsigned 2014 Decision Points.
 
 ---
 
@@ -199,6 +216,7 @@ Four-part Michigan FOIA request filed Nov. 10 (logged Nov. 12; $104.87 estimate,
 - **2026-12-07 — FOIA Batch 1 + Public Portal Scrub:** Initial City production (12 PDFs, 2010–2014) combined with 13 publicly hosted records (2011–2026) from berkleymi.gov, CivicClerk, and Municode, plus the April 2026 BEAC discussion map deck.
 - **2026-12-09 — FOIA Batch 2 (187 PDFs):** Complete 2010–2014 City Council & Planning Commission minutes dump (642 pages). Uncovered the exact adoption votes for Complete Streets (R-48-10, Oct. 4, 2010), the Multi-Modal Plan (PC R-01-12, May 22, 2012), and the Bike Route Plan (Motion M-18-14, Apr. 21, 2014, 6–0).
 - **2026-12-10 — FOIA Batch 3 (13 Custodian PDFs, 5,396 pp.):** Ingested all 13 custodian PDFs linked in the Dec. 9 response. Recovered the 2014 adopted route street map and MUTCD D11-1 plan, DPW Director Schueller's confirmation that Public Safety signs all TCOs prior to DPW sign placement, and July–August 2026 City Manager/Public Safety emails stating original sign removal reasons are unknown and signs were intentionally not reinstalled—while zero TCOs or DPW work orders were produced.
+- **2026-12-10 — Google Street View Signage Audit (2007–2025):** Audited 28 Berkley intersections across historical Street View timelines, documenting 6 legacy 2011 Scenic System D11-1 signs removed between Oct 2012 and Aug 2018, 1 surviving D11-1 sign installed 2012–2016 at 3414 W Webster Rd, 6/7 unsigned 2014 M-18-14 Decision Points, and the 2019 Coolidge Hwy bike-lane road diet.
 
 ---
 
