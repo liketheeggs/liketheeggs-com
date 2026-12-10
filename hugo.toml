@@ -39,3 +39,15 @@ theme = "PaperMod"
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+
+[params.profileMode]
+  enabled = true
+  title = "Jason Benedict"
+  subtitle = "**Doing what we can, where we are, with what we have.**<br><br>I find meaning in driving progress in the community. You can catch me on two wheels exploring the city or out with my dog Roger."
+  imageUrl = "/images/profile.jpg"
+  imageTitle = "Portrait"
+  imageWidth = 150
+  imageHeight = 150
+
+
+
