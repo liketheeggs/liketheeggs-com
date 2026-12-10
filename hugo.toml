@@ -34,3 +34,8 @@ theme = "PaperMod"
   name = "Search"
   url = "/search/"
   weight = 50
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
