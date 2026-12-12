@@ -1,0 +1,772 @@
+{
+  "audit_date": "2026-12-10",
+  "methodology": "Historical Google Maps Street View panoramas (Sep 2007 \u2013 Oct 2025) inspected across 27 Berkley intersections + Coolidge Hwy & W Webster Rd corridors; rectilinear crops projected at matched headings/pitches from verified panoIds.",
+  "summary": {
+    "sites_audited_in_recon": 28,
+    "sites_with_imagery_archived": 12,
+    "images_saved": 34,
+    "legacy_2011_scenic_signs_found": 6,
+    "legacy_2011_scenic_signs_removed": 6,
+    "plan_2014_signs_found": 1,
+    "plan_2014_signs_still_standing": 1
+  },
+  "sites": [
+    {
+      "id": "robina_oxford",
+      "name": "Robina Ave & Oxford Rd (2216 Robina Ave)",
+      "network": "2011_scenic",
+      "network_label": "2011 Bicycle Pathway System (Scenic System)",
+      "status": "removed",
+      "status_label": "Sign Present \u2192 Removed (Jun 2012 \u2013 Aug 2018)",
+      "removal_window": "Jun 2012 \u2192 Aug 2018",
+      "lat": 42.4928623,
+      "lng": -83.1884772,
+      "heading": 15,
+      "pitch": 90,
+      "fov": 45,
+      "sign_type": "MUTCD D11-1 (BIKE ROUTE) + right-arrow (\u2192) plaque below SLOW CHILDREN PLAYING",
+      "all_dates": [
+        "2007-09",
+        "2012-06",
+        "2018-08",
+        "2019-05",
+        "2021-11",
+        "2022-08",
+        "2025-07"
+      ],
+      "present_dates": [
+        "2007-09",
+        "2012-06"
+      ],
+      "absent_dates": [
+        "2018-08",
+        "2019-05",
+        "2021-11",
+        "2022-08",
+        "2025-07"
+      ],
+      "foia_note": "On 2011 Parks.BikePath.pdf Scenic loop (eastbound turn onto Oxford Rd toward Community Park). Present by Sep 2007; sign & post completely removed between Jun 2012 and Aug 2018 with zero TCOs or DPW removal work orders produced.",
+      "captures": [
+        {
+          "date": "2007-09",
+          "status": "present",
+          "pano_id": "Ht2Cqq4w46IWYlw7Kw4sXA",
+          "image": "06_streetview/images/robina_oxford_2007-09_present.jpg",
+          "sv_url": "https://www.google.com/maps/@42.492922,-83.1884879,3a,45y,15h,90t/data=!3m8!1e1!3m6!1sHt2Cqq4w46IWYlw7Kw4sXA!2e0!5s20070901T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DHt2Cqq4w46IWYlw7Kw4sXA%26yaw%3D15!7i3328!8i1664",
+          "caption": "Sep 2007: Green MUTCD D11-1 BIKE ROUTE + \u2192 arrow plaque mounted below SLOW sign."
+        },
+        {
+          "date": "2012-06",
+          "status": "present",
+          "pano_id": "S3xyfNC6XjKhylgyWxj9ZA",
+          "image": "06_streetview/images/robina_oxford_2012-06_present.jpg",
+          "sv_url": "https://www.google.com/maps/@42.4928623,-83.1884772,3a,45y,15h,90t/data=!3m8!1e1!3m6!1sS3xyfNC6XjKhylgyWxj9ZA!2e0!5s20120601T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DS3xyfNC6XjKhylgyWxj9ZA%26yaw%3D15!7i13312!8i6656",
+          "caption": "Jun 2012: D11-1 BIKE ROUTE + \u2192 arrow assembly still standing."
+        },
+        {
+          "date": "2018-08",
+          "status": "removed",
+          "pano_id": "GU6ZuczNPHxALUk3oRNrmA",
+          "image": "06_streetview/images/robina_oxford_2018-08_removed.jpg",
+          "sv_url": "https://www.google.com/maps/@42.4928623,-83.1884772,3a,45y,15h,90t/data=!3m8!1e1!3m6!1sGU6ZuczNPHxALUk3oRNrmA!2e0!5s20180801T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DGU6ZuczNPHxALUk3oRNrmA%26yaw%3D15!7i16384!8i8192",
+          "caption": "Aug 2018: Sign and post completely removed from sidewalk curb lawn."
+        },
+        {
+          "date": "2025-07",
+          "status": "removed",
+          "pano_id": "eCEddplarmBagmwFoh1LSw",
+          "image": "06_streetview/images/robina_oxford_2025-07_latest.jpg",
+          "sv_url": "https://www.google.com/maps/@42.4928623,-83.1884772,3a,45y,15h,90t/data=!3m8!1e1!3m6!1seCEddplarmBagmwFoh1LSw!2e0!5s20250701T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DeCEddplarmBagmwFoh1LSw%26yaw%3D15!7i16384!8i8192",
+          "caption": "Jul 2025: Curb lawn remains unsigned."
+        }
+      ]
+    },
+    {
+      "id": "kipling_oxford",
+      "name": "Kipling Ave & Oxford Rd (2874 Oxford Rd)",
+      "network": "2011_scenic",
+      "network_label": "2011 Bicycle Pathway System (Scenic System)",
+      "status": "removed",
+      "status_label": "Sign Present \u2192 Removed (Jun 2012 \u2013 Aug 2018)",
+      "removal_window": "Jun 2012 \u2192 Aug 2018",
+      "lat": 42.4934272,
+      "lng": -83.1872345,
+      "heading": 98,
+      "pitch": 88,
+      "fov": 45,
+      "sign_type": "MUTCD D11-1 (BIKE ROUTE) + left-arrow (\u2190) plaque on standalone post",
+      "all_dates": [
+        "2007-09",
+        "2012-06",
+        "2018-08",
+        "2019-05",
+        "2021-11",
+        "2022-08",
+        "2025-07"
+      ],
+      "present_dates": [
+        "2007-09",
+        "2012-06"
+      ],
+      "absent_dates": [
+        "2018-08",
+        "2019-05",
+        "2021-11",
+        "2022-08",
+        "2025-07"
+      ],
+      "foia_note": "Directs eastbound cyclists from Oxford Rd north onto Kipling Ave along the 2011 Scenic loop. Removed between Jun 2012 and Aug 2018 without produced TCO or work order.",
+      "captures": [
+        {
+          "date": "2012-06",
+          "status": "present",
+          "pano_id": "EC3ySepYjXHu-TT59hR6dQ",
+          "image": "06_streetview/images/kipling_oxford_2012-06_present.jpg",
+          "sv_url": "https://www.google.com/maps/@42.4934272,-83.1872345,3a,45y,98h,88t/data=!3m8!1e1!3m6!1sEC3ySepYjXHu-TT59hR6dQ!2e0!5s20120601T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-2%26panoid%3DEC3ySepYjXHu-TT59hR6dQ%26yaw%3D98!7i13312!8i6656",
+          "caption": "Jun 2012: D11-1 BIKE ROUTE + \u2190 left arrow on standalone post (also present Sep 2007)."
+        },
+        {
+          "date": "2018-08",
+          "status": "removed",
+          "pano_id": "s7I9A-iXRL8Cy3RywTaVqg",
+          "image": "06_streetview/images/kipling_oxford_2018-08_removed.jpg",
+          "sv_url": "https://www.google.com/maps/@42.4934272,-83.1872345,3a,45y,98h,88t/data=!3m8!1e1!3m6!1ss7I9A-iXRL8Cy3RywTaVqg!2e0!5s20180801T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-2%26panoid%3Ds7I9A-iXRL8Cy3RywTaVqg%26yaw%3D98!7i16384!8i8192",
+          "caption": "Aug 2018: Standalone post and sign completely removed."
+        },
+        {
+          "date": "2025-07",
+          "status": "removed",
+          "pano_id": "Fw3pwfiHsL5_W04TnVkKxg",
+          "image": "06_streetview/images/kipling_oxford_2025-07_latest.jpg",
+          "sv_url": "https://www.google.com/maps/@42.4934272,-83.1872345,3a,45y,98h,88t/data=!3m8!1e1!3m6!1sFw3pwfiHsL5_W04TnVkKxg!2e0!5s20250701T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-2%26panoid%3DFw3pwfiHsL5_W04TnVkKxg%26yaw%3D98!7i16384!8i8192",
+          "caption": "Jul 2025: Curb lawn remains unsigned."
+        }
+      ]
+    },
+    {
+      "id": "edwards_kenmore",
+      "name": "Edwards Ave & Kenmore Rd (2601 Edwards Ave)",
+      "network": "2011_scenic",
+      "network_label": "2011 Bicycle Pathway System (Scenic System)",
+      "status": "removed",
+      "status_label": "Sign Present \u2192 Removed (Jun 2012 \u2013 Oct 2016)",
+      "removal_window": "Jun 2012 \u2192 Oct 2016",
+      "lat": 42.5057492,
+      "lng": -83.1855187,
+      "heading": 100,
+      "pitch": 90,
+      "fov": 45,
+      "sign_type": "MUTCD D11-1 (BIKE ROUTE) + right-arrow (\u2192) plaque on standalone post",
+      "all_dates": [
+        "2007-09",
+        "2012-06",
+        "2016-10",
+        "2018-08",
+        "2019-09",
+        "2021-11",
+        "2022-08",
+        "2025-04",
+        "2025-10"
+      ],
+      "present_dates": [
+        "2007-09",
+        "2012-06"
+      ],
+      "absent_dates": [
+        "2016-10",
+        "2018-08",
+        "2019-09",
+        "2021-11",
+        "2022-08",
+        "2025-04",
+        "2025-10"
+      ],
+      "foia_note": "Directs eastbound cyclists from Edwards Ave south onto Kenmore Rd on the 2011 Scenic loop. Tighter removal bracket: gone by Oct 2016.",
+      "captures": [
+        {
+          "date": "2012-06",
+          "status": "present",
+          "pano_id": "msFuTp3d56J4orvegqK0nQ",
+          "image": "06_streetview/images/edwards_kenmore_2012-06_present.jpg",
+          "sv_url": "https://www.google.com/maps/@42.5057492,-83.1855187,3a,45y,100h,90t/data=!3m8!1e1!3m6!1smsFuTp3d56J4orvegqK0nQ!2e0!5s20120601T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DmsFuTp3d56J4orvegqK0nQ%26yaw%3D100!7i13312!8i6656",
+          "caption": "Jun 2012: D11-1 BIKE ROUTE + \u2192 right arrow on curb lawn (also present Sep 2007)."
+        },
+        {
+          "date": "2016-10",
+          "status": "removed",
+          "pano_id": "1aJgAPyxrSZrNTwgzkjKTA",
+          "image": "06_streetview/images/edwards_kenmore_2016-10_removed.jpg",
+          "sv_url": "https://www.google.com/maps/@42.5057492,-83.1855187,3a,45y,100h,90t/data=!3m8!1e1!3m6!1s1aJgAPyxrSZrNTwgzkjKTA!2e0!5s20161001T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3D1aJgAPyxrSZrNTwgzkjKTA%26yaw%3D100!7i13312!8i6656",
+          "caption": "Oct 2016: Sign and post already removed."
+        },
+        {
+          "date": "2025-04",
+          "status": "removed",
+          "pano_id": "HEGytpg9C8WcwulZVgNbJg",
+          "image": "06_streetview/images/edwards_kenmore_2025-04_latest.jpg",
+          "sv_url": "https://www.google.com/maps/@42.5057492,-83.1855187,3a,45y,100h,90t/data=!3m8!1e1!3m6!1sHEGytpg9C8WcwulZVgNbJg!2e0!5s20250401T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DHEGytpg9C8WcwulZVgNbJg%26yaw%3D100!7i16384!8i8192",
+          "caption": "Apr 2025: Corner remains unsigned."
+        }
+      ]
+    },
+    {
+      "id": "rosemont_mortenson",
+      "name": "Rosemont Rd & Mortenson Blvd (1812 Rosemont Rd)",
+      "network": "2011_scenic",
+      "network_label": "2011 Bicycle Pathway System (Scenic System)",
+      "status": "removed",
+      "status_label": "Sign Present \u2192 Removed (Jun 2012 \u2013 Aug 2018)",
+      "removal_window": "Jun 2012 \u2192 Aug 2018",
+      "lat": 42.5025266,
+      "lng": -83.175243,
+      "heading": 115,
+      "pitch": 90,
+      "fov": 45,
+      "sign_type": "MUTCD D11-1 (BIKE ROUTE) + right-arrow (\u2192) plaque on standalone post",
+      "all_dates": [
+        "2012-06",
+        "2018-08",
+        "2019-05",
+        "2020-10",
+        "2021-11",
+        "2022-09",
+        "2025-04"
+      ],
+      "present_dates": [
+        "2012-06"
+      ],
+      "absent_dates": [
+        "2018-08",
+        "2019-05",
+        "2020-10",
+        "2021-11",
+        "2022-09",
+        "2025-04"
+      ],
+      "foia_note": "NE corner of the 2011 Scenic loop behind City Hall, directing eastbound cyclists south onto Mortenson Blvd. Removed between Jun 2012 and Aug 2018.",
+      "captures": [
+        {
+          "date": "2012-06",
+          "status": "present",
+          "pano_id": "E3sq2ELhv0GxowB3n0ooAg",
+          "image": "06_streetview/images/rosemont_mortenson_2012-06_present.jpg",
+          "sv_url": "https://www.google.com/maps/@42.5025266,-83.175243,3a,45y,115h,90t/data=!3m8!1e1!3m6!1sE3sq2ELhv0GxowB3n0ooAg!2e0!5s20120601T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DE3sq2ELhv0GxowB3n0ooAg%26yaw%3D115!7i13312!8i6656",
+          "caption": "Jun 2012: Foreground green D11-1 BIKE ROUTE + \u2192 right arrow at Rosemont & Mortenson."
+        },
+        {
+          "date": "2018-08",
+          "status": "removed",
+          "pano_id": "CHLu4-L0T_U2NKrpnZ_Pgw",
+          "image": "06_streetview/images/rosemont_mortenson_2018-08_removed.jpg",
+          "sv_url": "https://www.google.com/maps/@42.5025266,-83.175243,3a,45y,115h,90t/data=!3m8!1e1!3m6!1sCHLu4-L0T_U2NKrpnZ_Pgw!2e0!5s20180801T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DCHLu4-L0T_U2NKrpnZ_Pgw%26yaw%3D115!7i16384!8i8192",
+          "caption": "Aug 2018: Foreground post and bike route sign completely removed."
+        },
+        {
+          "date": "2025-04",
+          "status": "removed",
+          "pano_id": "y8GTN_kQRZ6mcDBe4qUhYg",
+          "image": "06_streetview/images/rosemont_mortenson_2025-04_latest.jpg",
+          "sv_url": "https://www.google.com/maps/@42.5025266,-83.175243,3a,45y,115h,90t/data=!3m8!1e1!3m6!1sy8GTN_kQRZ6mcDBe4qUhYg!2e0!5s20250401T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3Dy8GTN_kQRZ6mcDBe4qUhYg%26yaw%3D115!7i16384!8i8192",
+          "caption": "Apr 2025: Remains unsigned."
+        }
+      ]
+    },
+    {
+      "id": "harvard_coolidge",
+      "name": "Harvard Rd & Coolidge Hwy (2458 Harvard Rd)",
+      "network": "2011_scenic",
+      "network_label": "2011 Bicycle Pathway System (Scenic System)",
+      "status": "removed",
+      "status_label": "Sign Present \u2192 Removed (Jun 2012 \u2013 Aug 2018)",
+      "removal_window": "Jun 2012 \u2192 Aug 2018",
+      "lat": 42.4919474,
+      "lng": -83.1829296,
+      "heading": 288,
+      "pitch": 90,
+      "fov": 45,
+      "sign_type": "MUTCD D11-1 (BIKE ROUTE) + up-arrow (\u2191) plaque on standalone post",
+      "all_dates": [
+        "2007-09",
+        "2012-06",
+        "2018-08",
+        "2019-05",
+        "2020-10",
+        "2025-04"
+      ],
+      "present_dates": [
+        "2007-09",
+        "2012-06"
+      ],
+      "absent_dates": [
+        "2018-08",
+        "2019-05",
+        "2020-10",
+        "2025-04"
+      ],
+      "foia_note": "Directs westbound cyclists across Coolidge Hwy along Harvard Rd on the south leg of the 2011 Scenic loop. Removed between Jun 2012 and Aug 2018.",
+      "captures": [
+        {
+          "date": "2012-06",
+          "status": "present",
+          "pano_id": "kXNUi7xgaYwn4ga074kkJg",
+          "image": "06_streetview/images/harvard_coolidge_2012-06_present.jpg",
+          "sv_url": "https://www.google.com/maps/@42.4919474,-83.1829296,3a,45y,288h,90t/data=!3m8!1e1!3m6!1skXNUi7xgaYwn4ga074kkJg!2e0!5s20120601T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DkXNUi7xgaYwn4ga074kkJg%26yaw%3D288!7i13312!8i6656",
+          "caption": "Jun 2012: D11-1 BIKE ROUTE + \u2191 ahead arrow before Coolidge Hwy crossing (also present Sep 2007)."
+        },
+        {
+          "date": "2018-08",
+          "status": "removed",
+          "pano_id": "vGL0lLtlzyg2NFg8utvHuw",
+          "image": "06_streetview/images/harvard_coolidge_2018-08_removed.jpg",
+          "sv_url": "https://www.google.com/maps/@42.4919474,-83.1829296,3a,45y,288h,90t/data=!3m8!1e1!3m6!1svGL0lLtlzyg2NFg8utvHuw!2e0!5s20180801T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DvGL0lLtlzyg2NFg8utvHuw%26yaw%3D288!7i16384!8i8192",
+          "caption": "Aug 2018: Sign and post completely removed."
+        },
+        {
+          "date": "2025-04",
+          "status": "removed",
+          "pano_id": "jX2DKIrWGKehdwmciCLYJA",
+          "image": "06_streetview/images/harvard_coolidge_2025-04_latest.jpg",
+          "sv_url": "https://www.google.com/maps/@42.4919474,-83.1829296,3a,45y,288h,90t/data=!3m8!1e1!3m6!1sjX2DKIrWGKehdwmciCLYJA!2e0!5s20250401T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DjX2DKIrWGKehdwmciCLYJA%26yaw%3D288!7i16384!8i8192",
+          "caption": "Apr 2025: Curb lawn remains unsigned."
+        }
+      ]
+    },
+    {
+      "id": "kipling_11mile",
+      "name": "Kipling Ave & W 11 Mile Rd (1701 Kipling Ave NE corner)",
+      "network": "2011_scenic",
+      "network_label": "2011 Bicycle Pathway System (Suburban Interconnecting Exit)",
+      "status": "removed",
+      "status_label": "Sign Present \u2192 Removed (Oct 2012 \u2013 Oct 2015)",
+      "removal_window": "Oct 2012 \u2192 Oct 2015",
+      "lat": 42.4887019,
+      "lng": -83.1865115,
+      "heading": 3,
+      "pitch": 90,
+      "fov": 45,
+      "sign_type": "MUTCD D11-1 (BIKE ROUTE) on east curb lawn of Kipling Ave north of 11 Mile",
+      "all_dates": [
+        "2007-09",
+        "2008-11",
+        "2011-06",
+        "2011-10",
+        "2012-06",
+        "2012-10",
+        "2015-10",
+        "2016-10",
+        "2017-08",
+        "2018-08",
+        "2019-06",
+        "2021-11",
+        "2022-08",
+        "2023-09",
+        "2024-10",
+        "2025-07",
+        "2025-09"
+      ],
+      "present_dates": [
+        "2007-09",
+        "2011-06",
+        "2012-06",
+        "2012-10"
+      ],
+      "absent_dates": [
+        "2015-10",
+        "2016-10",
+        "2017-08",
+        "2018-08",
+        "2019-06",
+        "2021-11",
+        "2022-08",
+        "2023-09",
+        "2024-10",
+        "2025-07",
+        "2025-09"
+      ],
+      "foia_note": "Tightest removal bracket in Berkley: present Sep 2007 through Oct 2012; completely removed by Oct 2015. Marks the 2011 Parks.BikePath.pdf south exit 'to Oak Park'.",
+      "captures": [
+        {
+          "date": "2007-09",
+          "status": "present",
+          "pano_id": "L4JXSs-3E33cy_Ab27amtQ",
+          "image": "06_streetview/images/kipling_11mile_2007-09_present.jpg",
+          "sv_url": "https://www.google.com/maps/@42.4887019,-83.1865115,3a,45y,3h,90t/data=!3m8!1e1!3m6!1sL4JXSs-3E33cy_Ab27amtQ!2e0!5s20070901T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DL4JXSs-3E33cy_Ab27amtQ%26yaw%3D3!7i3328!8i1664",
+          "caption": "Sep 2007: Green D11-1 BIKE ROUTE sign on east curb of Kipling Ave north of 11 Mile."
+        },
+        {
+          "date": "2012-10",
+          "status": "present",
+          "pano_id": "wJ7xda7XEJJoRnGuwd3AhA",
+          "image": "06_streetview/images/kipling_11mile_2012-10_present.jpg",
+          "sv_url": "https://www.google.com/maps/@42.4887019,-83.1865115,3a,45y,3h,90t/data=!3m8!1e1!3m6!1swJ7xda7XEJJoRnGuwd3AhA!2e0!5s20121001T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DwJ7xda7XEJJoRnGuwd3AhA%26yaw%3D3!7i13312!8i6656",
+          "caption": "Oct 2012: Last confirmed date showing the D11-1 sign still standing."
+        },
+        {
+          "date": "2015-10",
+          "status": "removed",
+          "pano_id": "KSGzlCTo4iUTawz3GuhhRA",
+          "image": "06_streetview/images/kipling_11mile_2015-10_removed.jpg",
+          "sv_url": "https://www.google.com/maps/@42.4886744,-83.1864645,3a,45y,3h,90t/data=!3m8!1e1!3m6!1sKSGzlCTo4iUTawz3GuhhRA!2e0!5s20151001T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DKSGzlCTo4iUTawz3GuhhRA%26yaw%3D3!7i13312!8i6656",
+          "caption": "Oct 2015: Sign and post completely gone."
+        },
+        {
+          "date": "2025-07",
+          "status": "removed",
+          "pano_id": "USdgbAhh1U5iDZTxAKUH0w",
+          "image": "06_streetview/images/kipling_11mile_2025-07_latest.jpg",
+          "sv_url": "https://www.google.com/maps/@42.4887019,-83.1865115,3a,45y,3h,90t/data=!3m8!1e1!3m6!1sUSdgbAhh1U5iDZTxAKUH0w!2e0!5s20250701T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DUSdgbAhh1U5iDZTxAKUH0w%26yaw%3D3!7i16384!8i8192",
+          "caption": "Jul 2025: Corner remains unsigned."
+        }
+      ]
+    },
+    {
+      "id": "webster_griffith",
+      "name": "W Webster Rd & Griffith Ave (3414 W Webster Rd)",
+      "network": "2014_plan",
+      "network_label": "2014 Adopted Bike Route Plan (M-18-14) & Webster ROW",
+      "status": "present",
+      "status_label": "Installed Oct 2012\u2013Nov 2016 \u2192 Still Standing (Sep 2025)",
+      "removal_window": "Installed Oct 2012\u2013Nov 2016; Still Present Sep 2025",
+      "lat": 42.5104145,
+      "lng": -83.1897851,
+      "heading": 112,
+      "pitch": 90,
+      "fov": 45,
+      "sign_type": "Standalone MUTCD D11-1 (BIKE ROUTE) on south (Berkley) ROW east of Griffith Ave",
+      "all_dates": [
+        "2007-09",
+        "2008-11",
+        "2009-05",
+        "2011-10",
+        "2012-06",
+        "2012-10",
+        "2016-11",
+        "2018-08",
+        "2019-08",
+        "2021-11",
+        "2022-08",
+        "2025-04",
+        "2025-09"
+      ],
+      "present_dates": [
+        "2016-11",
+        "2018-08",
+        "2019-08",
+        "2021-11",
+        "2022-08",
+        "2025-04",
+        "2025-09"
+      ],
+      "absent_dates": [
+        "2007-09",
+        "2008-11",
+        "2009-05",
+        "2011-10",
+        "2012-06",
+        "2012-10"
+      ],
+      "foia_note": "Sole 2014 Plan D11-1 sign observed on the ground in Berkley. Absent through Oct 2012; installed by Nov 2016; still standing Sep 2025\u2014matching City Manager VanVleck's Jul 30, 2026 email that routes are 'mostly no longer signed.' No Royal Oak signs were found on the north ROW.",
+      "captures": [
+        {
+          "date": "2012-10",
+          "status": "absent",
+          "pano_id": "whodTTQIQOV6GchhWU-4PA",
+          "image": "06_streetview/images/webster_griffith_2012-10_absent.jpg",
+          "sv_url": "https://www.google.com/maps/@42.5103869,-83.1897955,3a,45y,112h,90t/data=!3m8!1e1!3m6!1swhodTTQIQOV6GchhWU-4PA!2e0!5s20121001T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DwhodTTQIQOV6GchhWU-4PA%26yaw%3D112!7i13312!8i6656",
+          "caption": "Oct 2012: Empty curb lawn prior to 2014 Motion M-18-14."
+        },
+        {
+          "date": "2016-11",
+          "status": "present",
+          "pano_id": "k_QuR1HhhgzB_5oZ_j43yQ",
+          "image": "06_streetview/images/webster_griffith_2016-11_present.jpg",
+          "sv_url": "https://www.google.com/maps/@42.5103869,-83.1897955,3a,45y,112h,90t/data=!3m8!1e1!3m6!1sk_QuR1HhhgzB_5oZ_j43yQ!2e0!5s20161101T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3Dk_QuR1HhhgzB_5oZ_j43yQ%26yaw%3D112!7i13312!8i6656",
+          "caption": "Nov 2016: New standalone MUTCD D11-1 BIKE ROUTE sign installed on Berkley ROW."
+        },
+        {
+          "date": "2025-09",
+          "status": "present",
+          "pano_id": "idRUcdNwXRWdsS6EiJWU8g",
+          "image": "06_streetview/images/webster_griffith_2025-09_present.jpg",
+          "sv_url": "https://www.google.com/maps/@42.5104145,-83.1897851,3a,45y,112h,90t/data=!3m8!1e1!3m6!1sidRUcdNwXRWdsS6EiJWU8g!2e0!5s20250901T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DidRUcdNwXRWdsS6EiJWU8g%26yaw%3D112!7i16384!8i8192",
+          "caption": "Sep 2025: Sign remains standing."
+        }
+      ]
+    },
+    {
+      "id": "catalpa_buckingham",
+      "name": "Catalpa Dr & Buckingham Ave (2014 Decision Point #4)",
+      "network": "2014_plan",
+      "network_label": "2014 Adopted Bike Route Plan (M-18-14)",
+      "status": "never_signed",
+      "status_label": "Never Signed (2012 \u2013 2025)",
+      "removal_window": "Never installed (all 4 passes unsigned)",
+      "lat": 42.4958917,
+      "lng": -83.1931387,
+      "heading": 90,
+      "pitch": 90,
+      "fov": 60,
+      "sign_type": "None (2014 M-18-14 Decision Point left unsigned)",
+      "all_dates": [
+        "2012-06",
+        "2018-08",
+        "2022-08",
+        "2025-10"
+      ],
+      "present_dates": [],
+      "absent_dates": [
+        "2012-06",
+        "2018-08",
+        "2022-08",
+        "2025-10"
+      ],
+      "foia_note": "Listed in AVansen_Redacted.pdf p. 33 as a 2014 Decision Point intersection; never signed across 2012\u20132025 imagery, consistent with the FY 2014-15 CIP $10k signage deferral.",
+      "captures": [
+        {
+          "date": "2018-08",
+          "status": "never_signed",
+          "pano_id": "XdqZasntB9woYq-aEV6Q1w",
+          "image": "06_streetview/images/catalpa_buckingham_2018-08_unsigned.jpg",
+          "sv_url": "https://www.google.com/maps/@42.4958917,-83.1931387,3a,60y,90h,90t/data=!3m8!1e1!3m6!1sXdqZasntB9woYq-aEV6Q1w!2e0!5s20180801T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DXdqZasntB9woYq-aEV6Q1w%26yaw%3D90!7i16384!8i8192",
+          "caption": "Aug 2018: No D11-1 or wayfinding signage installed at 2014 Decision Point."
+        },
+        {
+          "date": "2025-10",
+          "status": "never_signed",
+          "pano_id": "2Gkj9RAZvvTD0ngRd9XLJA",
+          "image": "06_streetview/images/catalpa_buckingham_2025-10_unsigned.jpg",
+          "sv_url": "https://www.google.com/maps/@42.4958917,-83.1931387,3a,60y,90h,90t/data=!3m8!1e1!3m6!1s2Gkj9RAZvvTD0ngRd9XLJA!2e0!5s20251001T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3D2Gkj9RAZvvTD0ngRd9XLJA%26yaw%3D90!7i16384!8i8192",
+          "caption": "Oct 2025: Corner remains unsigned."
+        }
+      ]
+    },
+    {
+      "id": "catalpa_bacon",
+      "name": "Catalpa Dr & Bacon Ave (2014 Decision Point #3 / 2011 Scenic)",
+      "network": "2014_plan",
+      "network_label": "2014 Adopted Bike Route Plan (M-18-14)",
+      "status": "never_signed",
+      "status_label": "Never Signed (2007 \u2013 2025)",
+      "removal_window": "Never installed (all 6 passes unsigned)",
+      "lat": 42.4957285,
+      "lng": -83.1977512,
+      "heading": 90,
+      "pitch": 90,
+      "fov": 60,
+      "sign_type": "None (Shared 2011 Scenic + 2014 M-18-14 Decision Point left unsigned)",
+      "all_dates": [
+        "2007-09",
+        "2011-08",
+        "2016-07",
+        "2018-08",
+        "2022-08",
+        "2025-09"
+      ],
+      "present_dates": [],
+      "absent_dates": [
+        "2007-09",
+        "2011-08",
+        "2016-07",
+        "2018-08",
+        "2022-08",
+        "2025-09"
+      ],
+      "foia_note": "Shared 2011 Scenic System & 2014 Decision Point #3; zero bike route signs ever installed.",
+      "captures": [
+        {
+          "date": "2016-07",
+          "status": "never_signed",
+          "pano_id": "_8PC36APq5eAnpZJdvXetQ",
+          "image": "06_streetview/images/catalpa_bacon_2016-07_unsigned.jpg",
+          "sv_url": "https://www.google.com/maps/@42.4957285,-83.1977512,3a,60y,90h,90t/data=!3m8!1e1!3m6!1s_8PC36APq5eAnpZJdvXetQ!2e0!5s20160701T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3D_8PC36APq5eAnpZJdvXetQ%26yaw%3D90!7i13312!8i6656",
+          "caption": "Jul 2016: No bike route signage installed."
+        },
+        {
+          "date": "2025-09",
+          "status": "never_signed",
+          "pano_id": "RXJCZI2DbxoaxsJi3G8Mrw",
+          "image": "06_streetview/images/catalpa_bacon_2025-09_unsigned.jpg",
+          "sv_url": "https://www.google.com/maps/@42.4957285,-83.1977512,3a,60y,90h,90t/data=!3m8!1e1!3m6!1sRXJCZI2DbxoaxsJi3G8Mrw!2e0!5s20250901T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DRXJCZI2DbxoaxsJi3G8Mrw%26yaw%3D90!7i16384!8i8192",
+          "caption": "Sep 2025: Remains unsigned."
+        }
+      ]
+    },
+    {
+      "id": "webster_bacon",
+      "name": "W Webster Rd & Bacon Ave (2014 Decision Point #1)",
+      "network": "2014_plan",
+      "network_label": "2014 Adopted Bike Route Plan (M-18-14)",
+      "status": "never_signed",
+      "status_label": "Never Signed (2007 \u2013 2025)",
+      "removal_window": "Never installed (all 10 passes unsigned)",
+      "lat": 42.5102561,
+      "lng": -83.1980984,
+      "heading": 145,
+      "pitch": 90,
+      "fov": 60,
+      "sign_type": "None (2014 M-18-14 Decision Point #1 left unsigned)",
+      "all_dates": [
+        "2007-09",
+        "2008-11",
+        "2009-05",
+        "2011-10",
+        "2012-09",
+        "2018-08",
+        "2019-06",
+        "2021-11",
+        "2022-08",
+        "2025-10"
+      ],
+      "present_dates": [],
+      "absent_dates": [
+        "2007-09",
+        "2008-11",
+        "2009-05",
+        "2011-10",
+        "2012-09",
+        "2018-08",
+        "2019-06",
+        "2021-11",
+        "2022-08",
+        "2025-10"
+      ],
+      "foia_note": "NW corner of 2014 adopted route (AVansen_Redacted.pdf, pp. 32\u201333); never signed across 10 passes.",
+      "captures": [
+        {
+          "date": "2018-08",
+          "status": "never_signed",
+          "pano_id": "Am-0UO5XSugpBcPWBKLCEQ",
+          "image": "06_streetview/images/webster_bacon_2018-08_unsigned.jpg",
+          "sv_url": "https://www.google.com/maps/@42.5102561,-83.1980984,3a,60y,145h,90t/data=!3m8!1e1!3m6!1sAm-0UO5XSugpBcPWBKLCEQ!2e0!5s20180801T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DAm-0UO5XSugpBcPWBKLCEQ%26yaw%3D145!7i16384!8i8192",
+          "caption": "Aug 2018: No D11-1 or wayfinding signage at Webster & Bacon."
+        },
+        {
+          "date": "2025-10",
+          "status": "never_signed",
+          "pano_id": "DxqJw-n1Pf29Soc45RVbOw",
+          "image": "06_streetview/images/webster_bacon_2025-10_unsigned.jpg",
+          "sv_url": "https://www.google.com/maps/@42.5102561,-83.1980984,3a,60y,145h,90t/data=!3m8!1e1!3m6!1sDxqJw-n1Pf29Soc45RVbOw!2e0!5s20251001T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DDxqJw-n1Pf29Soc45RVbOw%26yaw%3D145!7i16384!8i8192",
+          "caption": "Oct 2025: Corner remains unsigned."
+        }
+      ]
+    },
+    {
+      "id": "mortenson_princeton",
+      "name": "Mortenson Blvd & Princeton Rd (2014 Decision Point #6)",
+      "network": "2014_plan",
+      "network_label": "2014 Adopted Bike Route Plan (M-18-14)",
+      "status": "never_signed",
+      "status_label": "Never Signed (2007 \u2013 2025)",
+      "removal_window": "Never installed (all 6 passes unsigned)",
+      "lat": 42.4897566,
+      "lng": -83.1746757,
+      "heading": 270,
+      "pitch": 90,
+      "fov": 60,
+      "sign_type": "None (2014 M-18-14 Decision Point #6 left unsigned)",
+      "all_dates": [
+        "2007-09",
+        "2012-06",
+        "2018-08",
+        "2019-05",
+        "2020-10",
+        "2025-04"
+      ],
+      "present_dates": [],
+      "absent_dates": [
+        "2007-09",
+        "2012-06",
+        "2018-08",
+        "2019-05",
+        "2020-10",
+        "2025-04"
+      ],
+      "foia_note": "SE turn of 2014 adopted route (AVansen_Redacted.pdf, pp. 32\u201333); never signed.",
+      "captures": [
+        {
+          "date": "2018-08",
+          "status": "never_signed",
+          "pano_id": "W0mapw9o_rWVpMWuqp9lJA",
+          "image": "06_streetview/images/mortenson_princeton_2018-08_unsigned.jpg",
+          "sv_url": "https://www.google.com/maps/@42.4897793,-83.1747223,3a,60y,270h,90t/data=!3m8!1e1!3m6!1sW0mapw9o_rWVpMWuqp9lJA!2e0!5s20180801T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DW0mapw9o_rWVpMWuqp9lJA%26yaw%3D270!7i16384!8i8192",
+          "caption": "Aug 2018: No bike route signage installed."
+        },
+        {
+          "date": "2025-04",
+          "status": "never_signed",
+          "pano_id": "lsqTkurse-T2LVsl4gGyAA",
+          "image": "06_streetview/images/mortenson_princeton_2025-04_unsigned.jpg",
+          "sv_url": "https://www.google.com/maps/@42.4897566,-83.1746757,3a,60y,270h,90t/data=!3m8!1e1!3m6!1slsqTkurse-T2LVsl4gGyAA!2e0!5s20250401T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DlsqTkurse-T2LVsl4gGyAA%26yaw%3D270!7i16384!8i8192",
+          "caption": "Apr 2025: Corner remains unsigned."
+        }
+      ]
+    },
+    {
+      "id": "coolidge_road_diet",
+      "name": "Coolidge Hwy Road Diet (2416 Coolidge Hwy near Catalpa)",
+      "network": "corridor",
+      "network_label": "Coolidge Hwy Corridor (2019 Road Diet Contrast)",
+      "status": "bikelane",
+      "status_label": "Bike Lanes Striped (Aug 2018 \u2013 Sep 2019 \u2192 Apr 2025)",
+      "removal_window": "Road diet striped Aug 2018 \u2192 Sep 2019; maintained Apr 2025",
+      "lat": 42.4945015,
+      "lng": -83.1835992,
+      "heading": 192,
+      "pitch": 90,
+      "fov": 75,
+      "sign_type": "Striped/buffered bike lanes + pavement symbols (no R3-17 sign at this block)",
+      "all_dates": [
+        "2007-09",
+        "2011-10",
+        "2012-06",
+        "2018-08",
+        "2019-05",
+        "2019-09",
+        "2020-10",
+        "2021-11",
+        "2022-08",
+        "2025-04"
+      ],
+      "present_dates": [
+        "2019-09",
+        "2020-10",
+        "2021-11",
+        "2022-08",
+        "2025-04"
+      ],
+      "absent_dates": [
+        "2007-09",
+        "2011-10",
+        "2012-06",
+        "2018-08"
+      ],
+      "foia_note": "Demonstrates physical implementation of Council's Jan 7, 2019 road-diet trial while the neighborhood Bike Route network remained unsigned.",
+      "captures": [
+        {
+          "date": "2018-08",
+          "status": "absent",
+          "pano_id": "040j9RXaoenPPIYHUvGqAQ",
+          "image": "06_streetview/images/coolidge_road_diet_2018-08_pre.jpg",
+          "sv_url": "https://www.google.com/maps/@42.4945221,-83.1836754,3a,75y,192h,90t/data=!3m8!1e1!3m6!1s040j9RXaoenPPIYHUvGqAQ!2e0!5s20180801T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3D040j9RXaoenPPIYHUvGqAQ%26yaw%3D192!7i16384!8i8192",
+          "caption": "Aug 2018: Pre-road-diet 4-lane cross section with no bike lanes."
+        },
+        {
+          "date": "2019-09",
+          "status": "bikelane",
+          "pano_id": "Qw94v7Z1Uio00JjOlobi0A",
+          "image": "06_streetview/images/coolidge_road_diet_2019-09_bikelane.jpg",
+          "sv_url": "https://www.google.com/maps/@42.4944813,-83.1835668,3a,75y,192h,90t/data=!3m8!1e1!3m6!1sQw94v7Z1Uio00JjOlobi0A!2e0!5s20190901T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DQw94v7Z1Uio00JjOlobi0A%26yaw%3D192!7i16384!8i8192",
+          "caption": "Sep 2019: 3-lane road diet with buffered/striped bike lanes on both sides."
+        },
+        {
+          "date": "2025-04",
+          "status": "bikelane",
+          "pano_id": "tGWL9qbHHVnoVzua42cJwg",
+          "image": "06_streetview/images/coolidge_road_diet_2025-04_bikelane.jpg",
+          "sv_url": "https://www.google.com/maps/@42.4945015,-83.1835992,3a,75y,192h,90t/data=!3m8!1e1!3m6!1stGWL9qbHHVnoVzua42cJwg!2e0!5s20250401T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DtGWL9qbHHVnoVzua42cJwg%26yaw%3D192!7i16384!8i8192",
+          "caption": "Apr 2025: Buffered bike lanes remain in place."
+        }
+      ]
+    }
+  ]
+}
