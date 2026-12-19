@@ -1,7 +1,7 @@
 ---
 title: "Berkley Bike Route History: Public Records Timeline"
-date: 2026-12-10
-lastmod: 2026-12-10
+date: 2026-12-18
+lastmod: 2026-12-18
 draft: false
 description: "A concise timeline of the City of Berkley's Bicycle Pathway System (2010–2026) compiled from FOIA records and public municipal portals."
 summary: "Tracing Berkley's bike route planning, ordinances, budgets, and signage gaps from 2010 to 2026."
@@ -13,7 +13,7 @@ ShowBreadCrumbs: true
 ShowPostNavLinks: true
 ---
 
-> **Status:** Ongoing public records review · **Last updated:** 2026-12-10 · **FOIA batches processed:** 3
+> **Status:** Final — City closed its FOIA response on Dec. 18, 2026 (partial denial; certificate of non-existence for Items 1–2) · **Last updated:** 2026-12-18 · **FOIA batches processed:** 3
 
 For over a decade, the City of Berkley has hosted a [*Bicycle Pathway System*](https://berkleymi.gov/Parks%20-%20Recreation/Parks.BikePath.pdf) map showing a **"Berkley Scenic System"** and **"Suburban Interconnecting System,"** yet designated route signage is largely absent on city streets. This timeline summarizes what the City's FOIA productions and publicly hosted City records show so far—and where the record stops.
 
@@ -197,26 +197,35 @@ City Council hired engineering firm Spalding DeDecker to conduct a comprehensive
 Four-part Michigan FOIA request filed Nov. 10 (logged Nov. 12; $104.87 estimate, $52.43 deposit paid Nov. 20). The City sent Batch 1 (12 PDFs) on Dec. 7, declared the request 'complete' on Dec. 8 ($52.44 balance), and transmitted Batch 2 (187 minute PDFs) plus Batch 3 (13 custodian PDFs, 5,396 pp.) on Dec. 9—revealing the 2014 route map and 2026 non-reinstallation emails, while producing zero TCOs or DPW work orders and stamping 9 redacted PDFs with federal '(b) (6)' rather than Michigan MCL 15.243(1)(a).
 *Source: 01_filings/FOIA Request - Bike Route History.eml*
 
+**Dec 18, 2026 — City closes FOIA response & certifies no TCOs or DPW sign logs exist** *(🔵 FOIA Filing / 🔴 Gap / Omitted)*  
+On Dec. 18, 2026, Deputy City Clerk Rachel Patterson closed the City's FOIA response, attaching a partial denial letter certifying under MCL 15.235(5) that requested Items 1 and 2 (governing authority and DPW work orders/removal logs) do not exist 'under the name stated... or by another name reasonably known by the City,' and certifying produced records are faithful reproductions. The letter does not list which departments were searched, does not address federal '(b) (6)' redactions or Item 3/4 gaps, and does not reconcile the Item 1 certificate with produced M-18-14, R-01-12, and R-48-10 minutes. Appeal rights: written appeal (10 business days, extendable by 10) or Oakland County Circuit Court within 180 days (~Jun. 16, 2027 — verify against statute text).
+
+> *"Your FOIA request is granted in part and denied in part. This letter serves as a certificate, pursuant to MCL 15.235(5), that the requested records, items 1 and 2 under the name stated in your November 12, 2026, request or by another name reasonably known by the City, do not exist."*
+
+*Source: transmission_comms/Benedict Partial Denial.pdf, pp. 1, 2 · transmission_comms/Re_ FOIA Request Response 2.eml*
+
 ---
 
-## Work Performed So Far
+## Work Performed
 
 - **FOIA Filing & Fee Audit:** Submitted a four-part Michigan FOIA request (**MCL 15.231 et seq.**) covering governing authority, DPW sign work orders/removal logs (2005–2026), director correspondence, and engineering/Master Plan reviews, and audited the City's November 19 cost itemization (**MCL 15.234**).
 - **Extraction & Page-Indexed Audit:** Preserved all raw productions as read-only exhibits, extracted searchable page-numbered text across 212 FOIA PDFs (6,130 pages across Batches 1–3) plus visual transcription of scanned map and MUTCD D11-1 signage pages, and verified every timeline entry against exact page citations.
 - **Public-Portal Archival Scrub:** Audited `berkleymi.gov`, `berkleymi.portal.civicclerk.com`, and Municode to map online vs. offline archive cutoffs and recover 13 publicly hosted records (2011–2026) omitted from Batch 1.
 - **Baseline Integration & Gap Matrix:** Reviewed the April 2026 BEAC Strava Metro/Felt map deck and cross-checked all four FOIA items against produced and public records.
 - **Historical Street View Visual Audit:** Inspected 2007–2025 Google Maps Street View timelines across 28 Berkley intersections and corridors, archiving 34 matched-angle photos showing 6 removed legacy D11-1 signs (2012–2018), 1 surviving sign at 3414 W Webster Rd, and 6/7 unsigned 2014 Decision Points.
+- **Final Response Audit (Dec. 18, 2026):** Reviewed the City's closing email, partial denial letter, and MCL 15.235(5) certificate of non-existence for Items 1 and 2; logged the byte-identical Dec. 9 duplicate transmittal (`FOIA Request Response 3.eml`); documented unaddressed Item 3/4, departments-searched, and `(b) (6)` redaction defects; and noted statutory appeal deadlines (verify against statute text).
 
 ---
 
 ## Update Log
 
-*This page is updated as additional FOIA batches are received from the City of Berkley.*
+*Final update: the City of Berkley's Dec. 18, 2026 letter closed its response to this FOIA request; no further productions are expected.*
 
 - **2026-12-07 — FOIA Batch 1 + Public Portal Scrub:** Initial City production (12 PDFs, 2010–2014) combined with 13 publicly hosted records (2011–2026) from berkleymi.gov, CivicClerk, and Municode, plus the April 2026 BEAC discussion map deck.
 - **2026-12-09 — FOIA Batch 2 (187 PDFs):** Complete 2010–2014 City Council & Planning Commission minutes dump (642 pages). Uncovered the exact adoption votes for Complete Streets (R-48-10, Oct. 4, 2010), the Multi-Modal Plan (PC R-01-12, May 22, 2012), and the Bike Route Plan (Motion M-18-14, Apr. 21, 2014, 6–0).
 - **2026-12-10 — FOIA Batch 3 (13 Custodian PDFs, 5,396 pp.):** Ingested all 13 custodian PDFs linked in the Dec. 9 response. Recovered the 2014 adopted route street map and MUTCD D11-1 plan, DPW Director Schueller's confirmation that Public Safety signs all TCOs prior to DPW sign placement, and July–August 2026 City Manager/Public Safety emails stating original sign removal reasons are unknown and signs were intentionally not reinstalled—while zero TCOs or DPW work orders were produced.
 - **2026-12-10 — Google Street View Signage Audit (2007–2025):** Audited 28 Berkley intersections across historical Street View timelines, documenting 6 legacy 2011 Scenic System D11-1 signs removed between Oct 2012 and Aug 2018, 1 surviving D11-1 sign installed 2012–2016 at 3414 W Webster Rd, 6/7 unsigned 2014 M-18-14 Decision Points, and the 2019 Coolidge Hwy bike-lane road diet.
+- **2026-12-18 — Final City Response — Partial Denial & Certificate of Non-Existence:** Following the requester's Dec. 14 follow-up on missing TCOs and DPW logs, the City issued its final determination (Benedict Partial Denial.pdf, 2 pp.), granting in part and denying in part and certifying under MCL 15.235(5) that Items 1 and 2 do not exist. No departments-searched list, no MCL exemption basis for federal '(b) (6)' redactions, and no reconciliation with produced M-18-14/R-01-12/R-48-10 minutes were provided. Final report closed.
 
 ---
 
