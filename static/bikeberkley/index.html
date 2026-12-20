@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Happened to Berkley’s Bike Routes? — Civic History &amp; 2026 Proposal</title>
+<meta name="description" content="A three-minute map and photo history of Berkley's bike routes (2007–2026) and the connected route network proposed by the Environmental Advisory Committee in 2026.">
+<meta name="theme-color" content="#1e3a5f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="What Happened to Berkley’s Bike Routes? — Civic History &amp; 2026 Proposal">
+<meta property="og:description" content="A three-minute map and photo history of Berkley's bike routes (2007–2026) and the connected route network proposed by the Environmental Advisory Committee in 2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e3a5f'/%3E%3Ccircle cx='10' cy='21' r='4.2' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3Ccircle cx='22' cy='21' r='4.2' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3Cpath d='M10 21l4.5-8h5l2.5 8M14.5 13l2.5 8h-7' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --ink: #17202e;
+  --muted: #526071;
+  --line: #e2e6ec;
+  --accent: #1e3a5f;
+  --c-2011: #6d28d9;
+  --c-2014: #d97706;
+  --c-2019: #0284c7;
+  --c-beac-red: #e11d48;
+  --c-beac-blue: #2563eb;
+  --c-beac-green: #16a34a;
+  --c-removed: #b91c1c;
+  --c-present: #15803d;
+  --c-unsigned: #64748b;
+  --radius: 12px;
+  --shadow-sm: 0 2px 10px rgba(15, 23, 42, .06);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, .16);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: #1d4ed8; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: #1e3a8a; }
+
+/* Split-screen shell */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 54%) minmax(0, 46%);
+  min-height: 100vh;
+}
+
+/* Left Sticky Map Pane */
+.map-pane {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: #edf1f5;
+  border-right: 1px solid var(--line);
+  overflow: hidden;
+  z-index: 10;
+}
+#map, #svg-map {
+  width: 100%;
+  height: 100%;
+  background: #eef2f6;
+}
+#svg-map { display: none; }
+.map-pane.is-svg #map { display: none; }
+.map-pane.is-svg #svg-map { display: block; }
+
+.map-controls {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 58px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  z-index: 500;
+  pointer-events: none;
+}
+.map-controls button {
+  pointer-events: auto;
+  border: 1px solid rgba(15, 23, 42, .12);
+  background: rgba(255, 255, 255, .94);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  font: 600 12px/1 var(--sans);
+  padding: 7px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background .15s, color .15s, border-color .15s;
+}
+.map-controls button:hover { background: #fff; border-color: rgba(15, 23, 42, .28); }
+.map-controls button.is-active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.map-controls button[data-mode="beac_2026"] {
+  border-color: rgba(225, 29, 72, .38);
+}
+.map-controls button[data-mode="beac_2026"].is-active {
+  background: #be123c;
+  border-color: #be123c;
+  color: #fff;
+}
+
+/* Basemap Switcher */
+.basemap-switch {
+  position: absolute;
+  top: 108px;
+  right: 10px;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, .95);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(15, 23, 42, .15);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.basemap-switch button {
+  border: none;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font: 600 10.5px/1 var(--sans);
+  padding: 7px 6px;
+  cursor: pointer;
+  min-width: 52px;
+  text-align: center;
+}
+.basemap-switch button:last-child { border-bottom: none; }
+.basemap-switch button:hover { background: #f1f5f9; color: var(--ink); }
+.basemap-switch button.is-active { background: var(--accent); color: #fff; }
+.basemap-switch .recenter-btn {
+  border-top: 2px solid #cbd5e1;
+  background: #f8fafc;
+  color: var(--accent);
+  font-weight: 700;
+}
+.basemap-switch .recenter-btn:hover {
+  background: #eff6ff;
+  color: #0f172a;
+}
+.basemap-switch .recenter-btn:active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.offline-note {
+  display: none;
+  position: absolute;
+  top: 52px;
+  left: 12px;
+  z-index: 480;
+  background: rgba(255, 255, 255, .94);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.map-pane.is-svg .offline-note { display: block; }
+
+.map-legend {
+  position: absolute;
+  bottom: 14px;
+  left: 12px;
+  z-index: 500;
+  background: rgba(255, 255, 255, .95);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(15, 23, 42, .12);
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 11.5px;
+  line-height: 1.32;
+  box-shadow: var(--shadow-sm);
+  max-width: 242px;
+  max-height: calc(100% - 76px);
+  overflow-y: auto;
+}
+.map-legend summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--muted);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.map-legend summary::-webkit-details-marker { display: none; }
+.map-legend summary::after { content: "▸"; font-size: 11px; color: var(--muted); }
+.map-legend[open] summary::after { content: "▾"; }
+.map-legend[open] summary { margin-bottom: 6px; }
+.leg-sec {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: #64748b;
+  margin: 6px 0 3px;
+}
+.leg-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 3px 0;
+  color: #2c3a4c;
+}
+.leg-line {
+  width: 18px;
+  height: 0;
+  border-top: 3px solid;
+  flex-shrink: 0;
+}
+.leg-line.dashed { border-top-style: dashed; }
+.leg-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, .22);
+  flex-shrink: 0;
+}
+.leg-lm {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: #334155;
+  border: 1.25px solid #fff;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, .22);
+  flex-shrink: 0;
+  margin: 0 1px;
+}
+
+/* Floating Selected-Intersection Card */
+.site-card {
+  position: absolute;
+  bottom: 14px;
+  right: 12px;
+  width: min(340px, calc(100% - 24px));
+  background: #fff;
+  border: 1px solid rgba(15, 23, 42, .12);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  z-index: 600;
+  display: none;
+}
+.site-card.is-open { display: block; }
+.site-card-imgwrap {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #0f172a;
+}
+.site-card-imgwrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  cursor: zoom-in;
+}
+.site-card-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(15, 23, 42, .72);
+  color: #fff;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.site-card-body { padding: 10px 12px 12px; font-size: 12.5px; line-height: 1.4; }
+.site-card-body h3 { margin: 4px 0 1px; font-size: 14.5px; line-height: 1.25; }
+.site-card-sub { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+.site-card-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+.site-card-tabs button {
+  border: 1px solid var(--line);
+  background: #f8fafc;
+  color: var(--ink);
+  font: 600 11.5px/1 var(--sans);
+  padding: 5px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.site-card-tabs button.is-active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.site-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* MapLibre GL JS custom markers & civic reference labels */
+.pin-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  z-index: 3;
+}
+.pin-core {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2.5px solid #fff;
+  box-shadow: 0 1px 6px rgba(15, 23, 42, .45);
+  transition: transform .18s ease, opacity .18s ease;
+}
+.pin-marker.is-dim .pin-core { opacity: .28; transform: scale(.75); }
+.pin-marker.is-hi { z-index: 4; }
+.pin-marker.is-hi .pin-core { transform: scale(1.18); }
+.pin-marker.is-selected { z-index: 6; }
+.pin-marker.is-selected .pin-core {
+  transform: scale(1.38);
+  box-shadow: 0 0 0 4px rgba(30, 58, 95, .32), 0 2px 8px rgba(15, 23, 42, .45);
+}
+@keyframes pinPulse {
+  0% { box-shadow: 0 0 0 0 rgba(185, 28, 28, .45), 0 1px 6px rgba(15, 23, 42, .4); }
+  70% { box-shadow: 0 0 0 10px rgba(185, 28, 28, 0), 0 1px 6px rgba(15, 23, 42, .4); }
+  100% { box-shadow: 0 0 0 0 rgba(185, 28, 28, 0), 0 1px 6px rgba(15, 23, 42, .4); }
+}
+.pin-marker.is-pulse .pin-core { animation: pinPulse 2.4s ease-out infinite; }
+
+.lm-marker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  pointer-events: none;
+  z-index: 1;
+}
+.lm-marker.lm-left {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+.lm-marker.is-hidden { display: none; }
+.lm-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: #334155;
+  border: 1.25px solid #fff;
+  box-shadow: 0 1px 2.5px rgba(15, 23, 42, .35);
+  flex-shrink: 0;
+}
+.lm-park .lm-dot { background: #15803d; }
+.lm-civic .lm-dot { background: #1e3a5f; }
+.lm-label {
+  font: 650 10.2px/1.14 var(--sans);
+  letter-spacing: .01em;
+  color: #334155;
+  white-space: nowrap;
+  text-shadow:
+    -1.2px -1.2px 0 rgba(255, 255, 255, .96),
+     1.2px -1.2px 0 rgba(255, 255, 255, .96),
+    -1.2px  1.2px 0 rgba(255, 255, 255, .96),
+     1.2px  1.2px 0 rgba(255, 255, 255, .96),
+     0 0 4px rgba(255, 255, 255, .98);
+}
+.lm-park .lm-label { color: #14532d; }
+.lm-civic .lm-label { color: #1e3a5f; }
+.maplibregl-ctrl-attrib { font-size: 10px !important; }
+.maplibregl-popup-content {
+  padding: 6px 9px !important;
+  font: 12px/1.35 var(--sans) !important;
+  color: var(--ink) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, .18) !important;
+  max-width: 260px;
+}
+
+/* Right Scrollable Story Pane */
+.story-pane {
+  background: var(--bg);
+  position: relative;
+}
+.story-inner {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 32px 28px 60px;
+}
+.story-header { margin-bottom: 20px; }
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+h1 {
+  font-family: var(--serif);
+  font-size: clamp(27px, 3vw, 37px);
+  line-height: 1.15;
+  letter-spacing: -.015em;
+  margin: 0 0 10px;
+  color: #0f172a;
+}
+.lead {
+  font-size: 16.5px;
+  line-height: 1.5;
+  color: #364457;
+  margin: 0;
+}
+
+/* Sticky Chapter Stepper */
+.stepper-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  margin: 0 -28px 20px;
+  padding: 10px 28px;
+  background: rgba(247, 248, 250, .94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.progress-track {
+  height: 3px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.progress-fill {
+  height: 100%;
+  width: 16.6%;
+  background: var(--accent);
+  transition: width .25s ease, background .25s ease;
+}
+.stepper {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.stepper::-webkit-scrollbar { display: none; }
+.step-btn {
+  flex: 1 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--muted);
+  font: 600 11.5px/1 var(--sans);
+  padding: 6px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.step-btn:hover { color: var(--ink); border-color: #cbd5e1; }
+.step-btn.is-active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.step-btn.step-prop { border-color: rgba(225, 29, 72, .35); color: #9f1239; }
+.step-btn.step-prop.is-active { background: #be123c; border-color: #be123c; color: #fff; }
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, .08);
+  font-size: 10px;
+}
+.step-btn.is-active .step-num { background: rgba(255, 255, 255, .24); }
+
+/* Chapter Cards */
+.chapter {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid transparent;
+  border-radius: var(--radius);
+  padding: 18px 20px 20px;
+  margin-bottom: 22px;
+  scroll-margin-top: 84px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, .03);
+  transition: border-color .2s, box-shadow .2s;
+}
+.chapter.is-active {
+  border-left-color: var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+.chapter.is-proposal {
+  background: linear-gradient(180deg, #fffafb 0%, #ffffff 42%);
+  border-color: #fecdd3;
+}
+.chapter.is-proposal.is-active {
+  border-left-color: #e11d48;
+}
+.chapter-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.kicker-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.chapter-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  background: #edf2f7;
+  color: #334155;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.chapter.is-proposal .chapter-pill {
+  background: #ffe4e6;
+  color: #9f1239;
+}
+.chapter-era {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.map-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #334155;
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+.tag-swatch {
+  width: 14px;
+  height: 0;
+  border-top: 3px solid;
+  display: inline-block;
+}
+.tag-swatch.is-dashed { border-top-style: dashed; }
+.stage-sources {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #edf0f4;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.stage-sources strong { color: #334155; }
+.stage-sources a { color: #1d4ed8; }
+.exhibit-btn { color: #b45309; }
+.chapter h2 {
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.25;
+  margin: 0 0 9px;
+  color: #0f172a;
+}
+.chapter p {
+  margin: 0 0 14px;
+  color: #273445;
+  font-size: 15px;
+}
+
+/* Chapter 6 Interactive Proposal Explorer */
+.proposal-box {
+  border: 1px solid #f1d4da;
+  background: #fff8f9;
+  border-radius: 10px;
+  padding: 12px;
+}
+.proposal-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 0;
+}
+.prop-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  color: var(--ink);
+  font: 600 12px/1 var(--sans);
+  padding: 7px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.prop-btn:hover { border-color: #94a3b8; }
+.prop-btn.is-active {
+  background: #0f172a;
+  color: #fff;
+  border-color: #0f172a;
+}
+.sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.sw-red { background: var(--c-beac-red); }
+.sw-blue { background: var(--c-beac-blue); }
+.sw-green { background: var(--c-beac-green); }
+.sw-2011 { background: var(--c-2011); border-radius: 50%; }
+.cta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.civic-cta {
+  background: var(--surface);
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 16px 20px 18px;
+  box-shadow: var(--shadow-sm);
+}
+.civic-cta-kicker {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.civic-cta h2 {
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.25;
+  margin: 0 0 6px;
+  color: #0f172a;
+}
+.civic-cta p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #334155;
+}
+.civic-links {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+.civic-link-card {
+  display: block;
+  text-decoration: none;
+  background: #f8fafc;
+  border: 1px solid #dbe3ec;
+  border-radius: 9px;
+  padding: 10px 13px;
+  transition: background .15s, border-color .15s, box-shadow .15s;
+}
+.civic-link-card:hover {
+  background: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 2px 8px rgba(30, 58, 95, .1);
+}
+.civic-link-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1d4ed8;
+  line-height: 1.3;
+  margin-bottom: 2px;
+}
+.civic-link-sub {
+  display: block;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.38;
+}
+.feedback-cta {
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 16px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #334155;
+}
+.feedback-cta strong { color: #0f172a; }
+.feedback-cta a { color: #1d4ed8; font-weight: 600; }
+
+/* Inline Before/After Photo Switcher */
+.inline-photo {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fafbfc;
+}
+.photo-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #0f172a;
+}
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  cursor: zoom-in;
+}
+.photo-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  padding: 3px 9px;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .28);
+}
+.st-present { background: var(--c-present); }
+.st-removed { background: var(--c-removed); }
+.st-bikelane { background: var(--c-2019); }
+.st-absent, .st-no_sign, .st-never_signed, .st-unsigned { background: var(--c-unsigned); }
+.photo-zoom-btn {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  border: 1px solid rgba(255, 255, 255, .35);
+  background: rgba(15, 23, 42, .68);
+  color: #fff;
+  font: 600 11px/1 var(--sans);
+  padding: 5px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.photo-zoom-btn:hover { background: rgba(15, 23, 42, .88); }
+.photo-meta { padding: 9px 12px; }
+.photo-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 7px;
+}
+.photo-tab {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font: 600 11.5px/1 var(--sans);
+  padding: 6px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.photo-tab:hover { border-color: #94a3b8; }
+.photo-tab.is-active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.photo-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #364457;
+}
+.photo-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.link-btn {
+  border: none;
+  background: none;
+  padding: 0;
+  color: #1d4ed8;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+/* Status Pills & Dots */
+.pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #fff;
+  white-space: nowrap;
+}
+.pill-removed { background: var(--c-removed); }
+.pill-present { background: var(--c-present); }
+.pill-never_signed { background: var(--c-unsigned); }
+.pill-bikelane { background: var(--c-2019); }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.dot-removed { background: var(--c-removed); }
+.dot-present { background: var(--c-present); }
+.dot-never_signed { background: var(--c-unsigned); }
+.dot-bikelane { background: var(--c-2019); }
+
+/* Collapsible Deep-Dive Drawers */
+.drawers { margin-top: 26px; display: flex; flex-direction: column; gap: 10px; }
+.drawer {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.drawer > summary {
+  padding: 13px 18px;
+  font-weight: 700;
+  font-size: 14px;
+  color: #0f172a;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  list-style: none;
+}
+.drawer > summary::-webkit-details-marker { display: none; }
+.drawer > summary::after {
+  content: "+";
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.drawer[open] > summary::after { content: "−"; }
+.drawer[open] > summary { border-bottom: 1px solid var(--line); }
+.drawer-body { padding: 12px 18px 16px; font-size: 14px; color: #334155; }
+.drawer-body ul { margin: 0 0 10px; padding-left: 18px; line-height: 1.45; }
+.drawer-body li + li { margin-top: 6px; }
+.drawer-note { margin: 0; font-size: 12.5px; color: var(--muted); }
+.site-list { display: flex; flex-direction: column; gap: 4px; }
+.site-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  border: 1px solid transparent;
+  background: #f8fafc;
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  font: inherit;
+  color: var(--ink);
+}
+.site-row:hover { border-color: #cbd5e1; background: #fff; }
+.site-row-main { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.site-row-main strong { font-size: 13.5px; line-height: 1.25; }
+.site-row-sub { font-size: 12px; color: var(--muted); }
+.m-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.m-table td {
+  padding: 9px 4px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.m-table tr:last-child td { border-bottom: none; }
+.m-date {
+  width: 78px;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.m-desc { font-size: 12.5px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+
+/* Footer */
+.site-footer {
+  margin-top: 30px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, .9);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.lightbox.is-open { display: flex; }
+.lb-panel {
+  max-width: 1120px;
+  width: 100%;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .5);
+}
+.lb-panel img {
+  width: 100%;
+  max-height: 76vh;
+  object-fit: contain;
+  background: #0b1120;
+  display: block;
+}
+.lb-bar {
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+}
+.lb-actions { display: flex; align-items: center; gap: 12px; }
+.lb-actions button {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font: 600 13px/1 var(--sans);
+  padding: 7px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Responsive Mobile Layout */
+@media (max-width: 959px) {
+  :root { --mobile-map-h: clamp(280px, 42vh, 380px); }
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .map-pane, .story-pane { min-width: 0; }
+  .map-pane {
+    height: var(--mobile-map-h);
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    z-index: 25;
+  }
+  .map-controls { right: 54px; }
+  .story-inner { padding: 20px 18px 48px; }
+  .stepper-wrap { top: var(--mobile-map-h); z-index: 20; margin: 0 -18px 16px; padding: 8px 18px; }
+  .chapter { scroll-margin-top: calc(var(--mobile-map-h) + 58px); padding: 15px; }
+  .map-legend { bottom: 10px; left: 10px; padding: 6px 9px; }
+  .site-card {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    width: auto;
+    z-index: 800;
+  }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="map-pane" id="map-pane" aria-label="Interactive map of Berkley bike routes">
+    <div id="map"></div>
+    <svg id="svg-map" viewBox="0 0 800 700" role="img" aria-label="Berkley street grid and bike route map"></svg>
+    <div class="map-controls" role="group" aria-label="Map layer controls">
+      <button type="button" data-mode="sync" class="is-active">Follow Story</button>
+      <button type="button" data-mode="route_2011">2011 Loop</button>
+      <button type="button" data-mode="route_2014">2014 Plan</button>
+      <button type="button" data-mode="route_2019">2019 Coolidge</button>
+      <button type="button" data-mode="beac_2026">2026 Proposal</button>
+      <button type="button" data-mode="all">All</button>
+    </div>
+    <div class="basemap-switch" role="group" aria-label="Basemap style and city orientation">
+      <button type="button" data-base="light" class="is-active">Light</button>
+      <button type="button" data-base="osm">Streets</button>
+      <button type="button" data-base="svg">Diagram</button>
+      <button type="button" class="recenter-btn" id="recenter-berkley" title="Orient map to Berkley">Berkley</button>
+    </div>
+    <div class="offline-note">Simplified street diagram view</div>
+    <details class="map-legend" id="map-legend" open>
+      <summary>Map Legend</summary>
+      <div class="leg-sec">2026 BEAC Proposed</div>
+      <div class="leg-row"><span class="leg-line" style="border-color:var(--c-beac-red)"></span><span>Regional Spine (Catalpa / Buck. / Mort.)</span></div>
+      <div class="leg-row"><span class="leg-line" style="border-color:var(--c-beac-blue)"></span><span>Wiltshire Option</span></div>
+      <div class="leg-row"><span class="leg-line" style="border-color:var(--c-beac-green)"></span><span>North Buckingham Extension</span></div>
+      <div class="leg-sec">Historical Record</div>
+      <div class="leg-row"><span class="leg-line" style="border-color:var(--c-2011)"></span><span>2011 Scenic Loop</span></div>
+      <div class="leg-row"><span class="leg-line dashed" style="border-color:var(--c-2011)"></span><span>2011 Loop (unsigned by 2018)</span></div>
+      <div class="leg-row"><span class="leg-line" style="border-color:var(--c-2014)"></span><span>2014 Adopted Plan</span></div>
+      <div class="leg-row"><span class="leg-line dashed" style="border-color:var(--c-2014)"></span><span>2014 Plan (mostly unsigned)</span></div>
+      <div class="leg-row"><span class="leg-line" style="border-color:var(--c-2019)"></span><span>2019 Coolidge Bike Lanes</span></div>
+      <div class="leg-sec">Street View Sign Audit</div>
+      <div class="leg-row"><span class="leg-dot" style="background:var(--c-removed)"></span><span>Removed sign (6)</span></div>
+      <div class="leg-row"><span class="leg-dot" style="background:var(--c-present)"></span><span>Standing sign (1)</span></div>
+      <div class="leg-row"><span class="leg-dot" style="background:var(--c-unsigned)"></span><span>Unsigned 2014 turn (4)</span></div>
+      <div class="leg-row"><span class="leg-dot" style="background:var(--c-2019)"></span><span>Coolidge bike lanes</span></div>
+      <div class="leg-sec">Reference Points</div>
+      <div class="leg-row"><span class="leg-lm"></span><span>Schools, parks &amp; civic sites</span></div>
+    </details>
+    <div class="site-card" id="site-card" aria-live="polite">
+      <div class="site-card-imgwrap">
+        <img id="sc-img" src="" alt="">
+        <button type="button" class="site-card-close" id="sc-close" aria-label="Close intersection card">&times;</button>
+      </div>
+      <div class="site-card-body">
+        <span class="pill" id="sc-pill"></span>
+        <h3 id="sc-title"></h3>
+        <div class="site-card-sub" id="sc-sub"></div>
+        <div class="site-card-tabs" id="sc-tabs"></div>
+        <div id="sc-cap"></div>
+        <div class="site-card-foot">
+          <span id="sc-window"></span>
+          <a id="sc-svlink" href="#" target="_blank" rel="noopener">Street View ↗</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="story-pane">
+    <div class="story-inner">
+      
+    <header class="story-header">
+      <div class="eyebrow">Berkley, Michigan · Civic History &amp; 2026 Proposal</div>
+      <h1>What Happened to Berkley’s Bike Routes?</h1>
+      <p class="lead">A twenty-year map and photo history of Berkley’s bike routes—and the connected network BEAC proposed in 2026.</p>
+    </header>
+    
+      <div class="stepper-wrap" aria-label="Chapter navigation">
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="stepper"><button type="button" class="step-btn is-active" data-jump="ch-1" aria-current="step"><span class="step-num">1</span><span class="step-era">2007–2011</span></button><button type="button" class="step-btn" data-jump="ch-2" aria-current="false"><span class="step-num">2</span><span class="step-era">2010–2014</span></button><button type="button" class="step-btn" data-jump="ch-3" aria-current="false"><span class="step-num">3</span><span class="step-era">2012–2018</span></button><button type="button" class="step-btn" data-jump="ch-4" aria-current="false"><span class="step-num">4</span><span class="step-era">2018–2023</span></button><button type="button" class="step-btn" data-jump="ch-5" aria-current="false"><span class="step-num">5</span><span class="step-era">2026 Status</span></button><button type="button" class="step-btn step-prop" data-jump="ch-6" aria-current="false"><span class="step-num">6</span><span class="step-era">2026 Proposal</span></button></div>
+      </div>
+
+      
+      <article class="chapter is-active" id="ch-1" data-chapter="ch-1">
+        <div class="chapter-kicker">
+          <div class="kicker-left">
+            <span class="chapter-pill">Stage 1</span>
+            <span class="chapter-era">2007–2011</span>
+          </div>
+          <span class="map-tag"><span class="tag-swatch" style="border-color:#6d28d9"></span>2011 Scenic Loop</span>
+        </div>
+        <h2>The Early “Scenic System” Loop</h2>
+        <p>Berkley’s 2011 <a href="https://berkleymi.gov/Parks%20-%20Recreation/Parks.BikePath.pdf" target="_blank" rel="noopener"><em>Bicycle Pathway System</em> map</a> designated a neighborhood “Scenic System” loop along quiet streets—including Oxford, Edwards, Rosemont, and Harvard—with a south exit toward Oak Park. Street View imagery confirms six green <em>BIKE ROUTE</em> signs marking those turns in 2007–2012.</p>
+        
+    <figure class="inline-photo" data-switcher="robina_oxford">
+      <div class="photo-frame">
+        <img src="images/robina_oxford_2007-09_present.jpg" alt="Robina Ave &amp; Oxford Rd — Sep 2007" loading="lazy">
+        <span class="photo-badge st-present">Sign standing</span>
+        <button type="button" class="photo-zoom-btn" aria-label="Expand photo">Enlarge</button>
+      </div>
+      <div class="photo-meta">
+        <div class="photo-tabs" role="group" aria-label="Compare photo dates">
+          <button type="button" class="photo-tab is-active" data-site="robina_oxford" data-date="2007-09" data-img="images/robina_oxford_2007-09_present.jpg" data-cap="Green BIKE ROUTE sign with right-arrow plaque below the SLOW sign." data-status="present" data-url="https://www.google.com/maps/@42.492922,-83.1884879,3a,45y,15h,90t/data=!3m8!1e1!3m6!1sHt2Cqq4w46IWYlw7Kw4sXA!2e0!5s20070901T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DHt2Cqq4w46IWYlw7Kw4sXA%26yaw%3D15!7i3328!8i1664" aria-pressed="true">Sep 2007</button><button type="button" class="photo-tab" data-site="robina_oxford" data-date="2012-06" data-img="images/robina_oxford_2012-06_present.jpg" data-cap="Bike route sign and directional arrow still standing." data-status="present" data-url="https://www.google.com/maps/@42.4928623,-83.1884772,3a,45y,15h,90t/data=!3m8!1e1!3m6!1sS3xyfNC6XjKhylgyWxj9ZA!2e0!5s20120601T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DS3xyfNC6XjKhylgyWxj9ZA%26yaw%3D15!7i13312!8i6656" aria-pressed="false">Jun 2012</button><button type="button" class="photo-tab" data-site="robina_oxford" data-date="2018-08" data-img="images/robina_oxford_2018-08_removed.jpg" data-cap="Sign and post removed from the curb lawn." data-status="removed" data-url="https://www.google.com/maps/@42.4928623,-83.1884772,3a,45y,15h,90t/data=!3m8!1e1!3m6!1sGU6ZuczNPHxALUk3oRNrmA!2e0!5s20180801T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DGU6ZuczNPHxALUk3oRNrmA%26yaw%3D15!7i16384!8i8192" aria-pressed="false">Aug 2018</button>
+        </div>
+        <div class="photo-info">
+          <div class="photo-caption"><strong>Robina Ave &amp; Oxford Rd:</strong> <span class="cap-text">Green BIKE ROUTE sign with right-arrow plaque below the SLOW sign.</span></div>
+          <div class="photo-actions">
+            <button type="button" class="link-btn focus-map-btn" data-focus-site="robina_oxford">Show on map</button>
+            <span aria-hidden="true">·</span>
+            <a class="sv-ext-link" href="https://www.google.com/maps/@42.492922,-83.1884879,3a,45y,15h,90t/data=!3m8!1e1!3m6!1sHt2Cqq4w46IWYlw7Kw4sXA!2e0!5s20070901T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DHt2Cqq4w46IWYlw7Kw4sXA%26yaw%3D15!7i3328!8i1664" target="_blank" rel="noopener">Street View ↗</a>
+          </div>
+        </div>
+      </div>
+    </figure>
+    
+        <div class="stage-sources"><strong>Sources:</strong> <a href="https://berkleymi.gov/Parks%20-%20Recreation/Parks.BikePath.pdf" target="_blank" rel="noopener">2011 Bicycle Pathway System map (PDF) ↗</a> · Google Street View (2007–2012)</div>
+      </article>
+        
+      <article class="chapter" id="ch-2" data-chapter="ch-2">
+        <div class="chapter-kicker">
+          <div class="kicker-left">
+            <span class="chapter-pill">Stage 2</span>
+            <span class="chapter-era">2010–2014</span>
+          </div>
+          <span class="map-tag"><span class="tag-swatch" style="border-color:#d97706"></span>2014 Adopted Plan</span>
+        </div>
+        <h2>Complete Streets &amp; the 2014 Plan</h2>
+        <p>The 2010 Complete Streets resolution and 2012 Multi-Modal Plan set policy without adding a new route map. In April 2014, City Council voted 6–0 to adopt the orange route shown here across W Webster, Bacon, Griffith, Catalpa to Woodward, Buckingham, Mortenson, and Princeton. The next month’s budget scheduled $10,000 for signage five years out; only one sign appeared, just east of W Webster &amp; Griffith.</p>
+        
+    <figure class="inline-photo" data-switcher="webster_griffith">
+      <div class="photo-frame">
+        <img src="images/webster_griffith_2012-10_absent.jpg" alt="W Webster Rd, east of Griffith Ave — Oct 2012" loading="lazy">
+        <span class="photo-badge st-no_sign">No bike route sign</span>
+        <button type="button" class="photo-zoom-btn" aria-label="Expand photo">Enlarge</button>
+      </div>
+      <div class="photo-meta">
+        <div class="photo-tabs" role="group" aria-label="Compare photo dates">
+          <button type="button" class="photo-tab is-active" data-site="webster_griffith" data-date="2012-10" data-img="images/webster_griffith_2012-10_absent.jpg" data-cap="No bike route sign on the curb lawn before the 2014 Bike Route Plan was adopted." data-status="no_sign" data-url="https://www.google.com/maps/@42.5103869,-83.1897955,3a,45y,112h,90t/data=!3m8!1e1!3m6!1swhodTTQIQOV6GchhWU-4PA!2e0!5s20121001T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DwhodTTQIQOV6GchhWU-4PA%26yaw%3D112!7i13312!8i6656" aria-pressed="true">Oct 2012</button><button type="button" class="photo-tab" data-site="webster_griffith" data-date="2016-11" data-img="images/webster_griffith_2016-11_present.jpg" data-cap="New green BIKE ROUTE sign in place on the Berkley right-of-way." data-status="present" data-url="https://www.google.com/maps/@42.5103869,-83.1897955,3a,45y,112h,90t/data=!3m8!1e1!3m6!1sk_QuR1HhhgzB_5oZ_j43yQ!2e0!5s20161101T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3Dk_QuR1HhhgzB_5oZ_j43yQ%26yaw%3D112!7i13312!8i6656" aria-pressed="false">Nov 2016</button><button type="button" class="photo-tab" data-site="webster_griffith" data-date="2025-09" data-img="images/webster_griffith_2025-09_present.jpg" data-cap="Sign remains standing in September 2025." data-status="present" data-url="https://www.google.com/maps/@42.5104145,-83.1897851,3a,45y,112h,90t/data=!3m8!1e1!3m6!1sidRUcdNwXRWdsS6EiJWU8g!2e0!5s20250901T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DidRUcdNwXRWdsS6EiJWU8g%26yaw%3D112!7i16384!8i8192" aria-pressed="false">Sep 2025</button>
+        </div>
+        <div class="photo-info">
+          <div class="photo-caption"><strong>W Webster Rd, east of Griffith Ave:</strong> <span class="cap-text">No bike route sign on the curb lawn before the 2014 Bike Route Plan was adopted.</span></div>
+          <div class="photo-actions">
+            <button type="button" class="link-btn focus-map-btn" data-focus-site="webster_griffith">Show on map</button>
+            <span aria-hidden="true">·</span>
+            <a class="sv-ext-link" href="https://www.google.com/maps/@42.5103869,-83.1897955,3a,45y,112h,90t/data=!3m8!1e1!3m6!1swhodTTQIQOV6GchhWU-4PA!2e0!5s20121001T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DwhodTTQIQOV6GchhWU-4PA%26yaw%3D112!7i13312!8i6656" target="_blank" rel="noopener">Street View ↗</a> <span aria-hidden="true">·</span> <button type="button" class="link-btn exhibit-btn" data-open-exhibit="1" data-img="images/plan_2014_map_p2.png" data-cap="Bike Route Recommendations from Planning Commission to City Council (2014, p. 2) — Proposed Bike Route (Signed routes). Adopted by City Council Motion M-18-14, Apr. 21, 2014 (6–0). Released via City of Berkley FOIA, Dec. 2026." data-url="https://berkleymi.gov/Community%20Development/Berkley.Master.Plan.pdf#page=12" data-link-label="2021 Master Plan reference ↗">View 2014 Plan Map (p. 2)</button>
+          </div>
+        </div>
+      </div>
+    </figure>
+    
+        <div class="stage-sources"><strong>Sources:</strong> City Council Minutes, Apr. 21, 2014 (Motion M-18-14, 6–0) · <em>Bike Route Recommendations</em> (2014, pp. 1–3; Dec. 2026 FOIA) · <a href="https://berkleymi.gov/Finance/Adopted%20Budget%20for%20Fiscal%20Year%202014-2015.pdf#page=371" target="_blank" rel="noopener">FY 2014–15 CIP, p. 365 ↗</a> · <a href="https://berkleymi.gov/Community%20Development/Berkley.Master.Plan.pdf#page=12" target="_blank" rel="noopener">2021 Master Plan, p. 10 ↗</a></div>
+      </article>
+        
+      <article class="chapter" id="ch-3" data-chapter="ch-3">
+        <div class="chapter-kicker">
+          <div class="kicker-left">
+            <span class="chapter-pill">Stage 3</span>
+            <span class="chapter-era">2012–2018</span>
+          </div>
+          <span class="map-tag"><span class="tag-swatch is-dashed" style="border-color:#6d28d9"></span>2011 Loop Unsigned</span>
+        </div>
+        <h2>The 2011 Loop Goes Unsigned</h2>
+        <p>While the 2014 route plan awaited funding, all six signs marking the earlier 2011 loop came down. Kipling Ave &amp; W 11 Mile Rd disappeared by October 2015, and Edwards Ave &amp; Kenmore Rd by October 2016. By August 2018, every post was gone, and the 2019 Downtown Master Plan described Berkley’s 14 miles of mapped bike routes as “unsigned.”</p>
+        
+    <figure class="inline-photo" data-switcher="kipling_11mile">
+      <div class="photo-frame">
+        <img src="images/kipling_11mile_2012-10_present.jpg" alt="Kipling Ave &amp; W 11 Mile Rd — Oct 2012" loading="lazy">
+        <span class="photo-badge st-present">Sign standing</span>
+        <button type="button" class="photo-zoom-btn" aria-label="Expand photo">Enlarge</button>
+      </div>
+      <div class="photo-meta">
+        <div class="photo-tabs" role="group" aria-label="Compare photo dates">
+          <button type="button" class="photo-tab is-active" data-site="kipling_11mile" data-date="2012-10" data-img="images/kipling_11mile_2012-10_present.jpg" data-cap="Last captured pass showing the sign still standing." data-status="present" data-url="https://www.google.com/maps/@42.4887019,-83.1865115,3a,45y,3h,90t/data=!3m8!1e1!3m6!1swJ7xda7XEJJoRnGuwd3AhA!2e0!5s20121001T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DwJ7xda7XEJJoRnGuwd3AhA%26yaw%3D3!7i13312!8i6656" aria-pressed="true">Oct 2012</button><button type="button" class="photo-tab" data-site="kipling_11mile" data-date="2015-10" data-img="images/kipling_11mile_2015-10_removed.jpg" data-cap="Sign and post removed by October 2015." data-status="removed" data-url="https://www.google.com/maps/@42.4886744,-83.1864645,3a,45y,3h,90t/data=!3m8!1e1!3m6!1sKSGzlCTo4iUTawz3GuhhRA!2e0!5s20151001T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DKSGzlCTo4iUTawz3GuhhRA%26yaw%3D3!7i13312!8i6656" aria-pressed="false">Oct 2015</button><button type="button" class="photo-tab" data-site="kipling_11mile" data-date="2025-07" data-img="images/kipling_11mile_2025-07_latest.jpg" data-cap="Corner remains unsigned in July 2025." data-status="removed" data-url="https://www.google.com/maps/@42.4887019,-83.1865115,3a,45y,3h,90t/data=!3m8!1e1!3m6!1sUSdgbAhh1U5iDZTxAKUH0w!2e0!5s20250701T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DUSdgbAhh1U5iDZTxAKUH0w%26yaw%3D3!7i16384!8i8192" aria-pressed="false">Jul 2025</button>
+        </div>
+        <div class="photo-info">
+          <div class="photo-caption"><strong>Kipling Ave &amp; W 11 Mile Rd:</strong> <span class="cap-text">Last captured pass showing the sign still standing.</span></div>
+          <div class="photo-actions">
+            <button type="button" class="link-btn focus-map-btn" data-focus-site="kipling_11mile">Show on map</button>
+            <span aria-hidden="true">·</span>
+            <a class="sv-ext-link" href="https://www.google.com/maps/@42.4887019,-83.1865115,3a,45y,3h,90t/data=!3m8!1e1!3m6!1swJ7xda7XEJJoRnGuwd3AhA!2e0!5s20121001T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DwJ7xda7XEJJoRnGuwd3AhA%26yaw%3D3!7i13312!8i6656" target="_blank" rel="noopener">Street View ↗</a>
+          </div>
+        </div>
+      </div>
+    </figure>
+    
+        <div class="stage-sources"><strong>Sources:</strong> Google Street View (2012–2018) · <a href="https://berkleymi.gov/Community%20Development/Downtown%20Berkley%20Master%20Plan.pdf#page=43" target="_blank" rel="noopener">2019 Downtown Master Plan, p. 39 ↗</a></div>
+      </article>
+        
+      <article class="chapter" id="ch-4" data-chapter="ch-4">
+        <div class="chapter-kicker">
+          <div class="kicker-left">
+            <span class="chapter-pill">Stage 4</span>
+            <span class="chapter-era">2018–2023</span>
+          </div>
+          <span class="map-tag"><span class="tag-swatch" style="border-color:#0284c7"></span>2019 Coolidge Lanes</span>
+        </div>
+        <h2>Complete Streets &amp; Coolidge Lanes</h2>
+        <p>City Council codified a Complete Streets Ordinance in 2018 (updated 2023), aligning street projects with an adopted non-motorized plan. In 2019, a Coolidge Hwy road diet between 11 Mile and 12 Mile added buffered bike lanes on both sides. The 2021 Master Plan prioritized a citywide pathway plan linking parks, schools, and downtown.</p>
+        
+    <figure class="inline-photo" data-switcher="coolidge_road_diet">
+      <div class="photo-frame">
+        <img src="images/coolidge_road_diet_2018-08_pre.jpg" alt="Coolidge Hwy near Catalpa Dr — Aug 2018" loading="lazy">
+        <span class="photo-badge st-absent">No bike lane</span>
+        <button type="button" class="photo-zoom-btn" aria-label="Expand photo">Enlarge</button>
+      </div>
+      <div class="photo-meta">
+        <div class="photo-tabs" role="group" aria-label="Compare photo dates">
+          <button type="button" class="photo-tab is-active" data-site="coolidge_road_diet" data-date="2018-08" data-img="images/coolidge_road_diet_2018-08_pre.jpg" data-cap="Pre-project four-lane road with no bike lanes." data-status="absent" data-url="https://www.google.com/maps/@42.4945221,-83.1836754,3a,75y,192h,90t/data=!3m8!1e1!3m6!1s040j9RXaoenPPIYHUvGqAQ!2e0!5s20180801T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3D040j9RXaoenPPIYHUvGqAQ%26yaw%3D192!7i16384!8i8192" aria-pressed="true">Aug 2018</button><button type="button" class="photo-tab" data-site="coolidge_road_diet" data-date="2019-09" data-img="images/coolidge_road_diet_2019-09_bikelane.jpg" data-cap="Three-lane road diet with buffered bike lanes on both sides." data-status="bikelane" data-url="https://www.google.com/maps/@42.4944813,-83.1835668,3a,75y,192h,90t/data=!3m8!1e1!3m6!1sQw94v7Z1Uio00JjOlobi0A!2e0!5s20190901T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DQw94v7Z1Uio00JjOlobi0A%26yaw%3D192!7i16384!8i8192" aria-pressed="false">Sep 2019</button><button type="button" class="photo-tab" data-site="coolidge_road_diet" data-date="2025-04" data-img="images/coolidge_road_diet_2025-04_bikelane.jpg" data-cap="Buffered bike lanes remain maintained in April 2025." data-status="bikelane" data-url="https://www.google.com/maps/@42.4945015,-83.1835992,3a,75y,192h,90t/data=!3m8!1e1!3m6!1stGWL9qbHHVnoVzua42cJwg!2e0!5s20250401T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DtGWL9qbHHVnoVzua42cJwg%26yaw%3D192!7i16384!8i8192" aria-pressed="false">Apr 2025</button>
+        </div>
+        <div class="photo-info">
+          <div class="photo-caption"><strong>Coolidge Hwy near Catalpa Dr:</strong> <span class="cap-text">Pre-project four-lane road with no bike lanes.</span></div>
+          <div class="photo-actions">
+            <button type="button" class="link-btn focus-map-btn" data-focus-site="coolidge_road_diet">Show on map</button>
+            <span aria-hidden="true">·</span>
+            <a class="sv-ext-link" href="https://www.google.com/maps/@42.4945221,-83.1836754,3a,75y,192h,90t/data=!3m8!1e1!3m6!1s040j9RXaoenPPIYHUvGqAQ!2e0!5s20180801T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3D040j9RXaoenPPIYHUvGqAQ%26yaw%3D192!7i16384!8i8192" target="_blank" rel="noopener">Street View ↗</a>
+          </div>
+        </div>
+      </div>
+    </figure>
+    
+        <div class="stage-sources"><strong>Sources:</strong> <a href="https://library.municode.com/mi/berkley/codes/code_of_ordinances?nodeId=PTIICOOR_CH106STSIOTPUPL_ARTVICOST" target="_blank" rel="noopener">Complete Streets Ord. (Ch. 106, Art. VI) ↗</a> · <a href="https://berkleymi.gov/Community%20Development/Berkley.Master.Plan.pdf#page=81" target="_blank" rel="noopener">2021 Master Plan, p. 79 ↗</a> · Google Street View (2018–2025)</div>
+      </article>
+        
+      <article class="chapter" id="ch-5" data-chapter="ch-5">
+        <div class="chapter-kicker">
+          <div class="kicker-left">
+            <span class="chapter-pill">Stage 5</span>
+            <span class="chapter-era">2026</span>
+          </div>
+          <span class="map-tag"><span class="tag-swatch is-dashed" style="border-color:#d97706"></span>2026 Ground Status</span>
+        </div>
+        <h2>City Studies &amp; Public Records</h2>
+        <p>In 2026, Berkley began a citywide signing and traffic-control study alongside a Coolidge Corridor Study covering multimodal links and wayfinding. December 2026 public records confirmed the 2014 route map while certifying no historical Traffic Control Orders or sign-removal logs remain on file. On-street route signage remains paused pending broader corridor and master-plan updates.</p>
+        
+    <figure class="inline-photo" data-switcher="edwards_kenmore">
+      <div class="photo-frame">
+        <img src="images/edwards_kenmore_2012-06_present.jpg" alt="Edwards Ave &amp; Kenmore Rd — Jun 2012" loading="lazy">
+        <span class="photo-badge st-present">Sign standing</span>
+        <button type="button" class="photo-zoom-btn" aria-label="Expand photo">Enlarge</button>
+      </div>
+      <div class="photo-meta">
+        <div class="photo-tabs" role="group" aria-label="Compare photo dates">
+          <button type="button" class="photo-tab is-active" data-site="edwards_kenmore" data-date="2012-06" data-img="images/edwards_kenmore_2012-06_present.jpg" data-cap="BIKE ROUTE sign with right-arrow plaque on the curb lawn." data-status="present" data-url="https://www.google.com/maps/@42.5057492,-83.1855187,3a,45y,100h,90t/data=!3m8!1e1!3m6!1smsFuTp3d56J4orvegqK0nQ!2e0!5s20120601T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DmsFuTp3d56J4orvegqK0nQ%26yaw%3D100!7i13312!8i6656" aria-pressed="true">Jun 2012</button><button type="button" class="photo-tab" data-site="edwards_kenmore" data-date="2016-10" data-img="images/edwards_kenmore_2016-10_removed.jpg" data-cap="Sign and post removed by October 2016." data-status="removed" data-url="https://www.google.com/maps/@42.5057492,-83.1855187,3a,45y,100h,90t/data=!3m8!1e1!3m6!1s1aJgAPyxrSZrNTwgzkjKTA!2e0!5s20161001T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3D1aJgAPyxrSZrNTwgzkjKTA%26yaw%3D100!7i13312!8i6656" aria-pressed="false">Oct 2016</button><button type="button" class="photo-tab" data-site="edwards_kenmore" data-date="2025-04" data-img="images/edwards_kenmore_2025-04_latest.jpg" data-cap="Corner remains unsigned in April 2025." data-status="removed" data-url="https://www.google.com/maps/@42.5057492,-83.1855187,3a,45y,100h,90t/data=!3m8!1e1!3m6!1sHEGytpg9C8WcwulZVgNbJg!2e0!5s20250401T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DHEGytpg9C8WcwulZVgNbJg%26yaw%3D100!7i16384!8i8192" aria-pressed="false">Apr 2025</button>
+        </div>
+        <div class="photo-info">
+          <div class="photo-caption"><strong>Edwards Ave &amp; Kenmore Rd:</strong> <span class="cap-text">BIKE ROUTE sign with right-arrow plaque on the curb lawn.</span></div>
+          <div class="photo-actions">
+            <button type="button" class="link-btn focus-map-btn" data-focus-site="edwards_kenmore">Show on map</button>
+            <span aria-hidden="true">·</span>
+            <a class="sv-ext-link" href="https://www.google.com/maps/@42.5057492,-83.1855187,3a,45y,100h,90t/data=!3m8!1e1!3m6!1smsFuTp3d56J4orvegqK0nQ!2e0!5s20120601T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DmsFuTp3d56J4orvegqK0nQ%26yaw%3D100!7i13312!8i6656" target="_blank" rel="noopener">Street View ↗</a>
+          </div>
+        </div>
+      </div>
+    </figure>
+    
+        <div class="stage-sources"><strong>Sources:</strong> <a href="https://berkleymi.portal.civicclerk.com/event/225/files/report/2127" target="_blank" rel="noopener">2026 Signing &amp; TCO Study ↗</a> · <a href="https://berkleymi.portal.civicclerk.com/event/227/files/report/2163" target="_blank" rel="noopener">Coolidge Corridor Study ↗</a> · City of Berkley FOIA Certificate (Dec. 18, 2026)</div>
+      </article>
+        
+      <article class="chapter is-proposal" id="ch-6" data-chapter="ch-6">
+        <div class="chapter-kicker">
+          <div class="kicker-left">
+            <span class="chapter-pill">Stage 6</span>
+            <span class="chapter-era">2026</span>
+          </div>
+          <span class="map-tag"><span class="tag-swatch" style="border-color:#e11d48"></span>2026 BEAC Proposal</span>
+        </div>
+        <h2>BEAC’s Proposed Route Network</h2>
+        <p>The Berkley Environmental Advisory Committee (BEAC) shared three proposed corridor layers with the City in 2026 to link schools, parks, downtown, and four neighboring cities. <strong>Regional Spine (Red)</strong> connects Catalpa, Buckingham, and Mortenson/Scotia across city borders. <strong>Wiltshire Option (Blue)</strong> offers a quieter alternative to Catalpa. <strong>North Buckingham (Green)</strong> extends past Angell and Pattengill schools to W Webster Rd.</p>
+        
+    <div class="proposal-box" role="group" aria-label="Explore BEAC 2026 proposed routes on map">
+      <div class="proposal-btns">
+        <button type="button" class="prop-btn is-active" data-prop="beac_2026">All 2026 Routes</button>
+        <button type="button" class="prop-btn" data-prop="beac_red"><span class="sw sw-red"></span>Regional Spine</button>
+        <button type="button" class="prop-btn" data-prop="beac_blue"><span class="sw sw-blue"></span>Wiltshire Option</button>
+        <button type="button" class="prop-btn" data-prop="beac_green"><span class="sw sw-green"></span>N. Buckingham</button>
+        <button type="button" class="prop-btn" data-prop="beac_compare"><span class="sw sw-2011"></span>Compare 2011 Loop</button>
+      </div>
+    </div>
+    
+        <div class="stage-sources"><strong>Sources:</strong> BEAC <em>Bike Route: Discussion Maps</em> (Apr. 2026) · <a href="https://berkleymi.portal.civicclerk.com/event/348/files/agenda/7353" target="_blank" rel="noopener">BEAC Agenda, Aug. 18, 2026 ↗</a></div>
+      </article>
+        
+
+      
+      <section class="cta-stack" aria-label="Public participation and page feedback">
+        <div class="civic-cta">
+          <div class="civic-cta-kicker">Official City of Berkley Input</div>
+          <h2>Participate in City Planning</h2>
+          <p>Share feedback on street design, bike connections, and municipal priorities directly through the City’s active public engagement portals:</p>
+          <div class="civic-links">
+            <a class="civic-link-card" href="https://storymaps.arcgis.com/stories/f3e8f8fe71c349d6a2e08c74c9bbe18a" target="_blank" rel="noopener">
+              <span class="civic-link-title">Coolidge Corridor Study — StoryMap &amp; Survey <span aria-hidden="true">↗</span></span>
+              <span class="civic-link-sub">Interactive corridor map and public survey for Coolidge Hwy (11 Mile to W Webster Rd).</span>
+            </a>
+            <a class="civic-link-card" href="https://engageberrydunn.mysocialpinpoint.com/city-berkley-MI-strategic-plan" target="_blank" rel="noopener">
+              <span class="civic-link-title">5-Year Strategic Plan — Community Engagement Hub <span aria-hidden="true">↗</span></span>
+              <span class="civic-link-sub">Ideas wall, community forum, and social map for citywide infrastructure and service priorities.</span>
+            </a>
+          </div>
+        </div>
+        <div class="feedback-cta">
+          <strong>Questions or feedback on this page?</strong>
+          Email <a href="mailto:bikeberkley@liketheeggs.com">bikeberkley@liketheeggs.com</a>.
+        </div>
+      </section>
+    
+
+      <section class="drawers" aria-label="Additional details and sources">
+        <details class="drawer">
+          <summary>Explore All 12 Photo-Documented Intersections (2007–2025)</summary>
+          <div class="drawer-body">
+            <p style="margin-top:0">Select any intersection below to focus it on the map and browse matched historical Street View photos.</p>
+            <div class="site-list">
+              <button type="button" class="site-row" data-focus-site="robina_oxford"><span class="dot dot-removed"></span><span class="site-row-main"><strong>Robina Ave &amp; Oxford Rd</strong><span class="site-row-sub">Jun 2012 → Aug 2018</span></span><span class="pill pill-removed">Removed</span></button><button type="button" class="site-row" data-focus-site="kipling_oxford"><span class="dot dot-removed"></span><span class="site-row-main"><strong>Kipling Ave &amp; Oxford Rd</strong><span class="site-row-sub">Jun 2012 → Aug 2018</span></span><span class="pill pill-removed">Removed</span></button><button type="button" class="site-row" data-focus-site="edwards_kenmore"><span class="dot dot-removed"></span><span class="site-row-main"><strong>Edwards Ave &amp; Kenmore Rd</strong><span class="site-row-sub">Jun 2012 → Oct 2016</span></span><span class="pill pill-removed">Removed</span></button><button type="button" class="site-row" data-focus-site="rosemont_mortenson"><span class="dot dot-removed"></span><span class="site-row-main"><strong>Rosemont Rd &amp; Mortenson Blvd</strong><span class="site-row-sub">Jun 2012 → Aug 2018</span></span><span class="pill pill-removed">Removed</span></button><button type="button" class="site-row" data-focus-site="harvard_coolidge"><span class="dot dot-removed"></span><span class="site-row-main"><strong>Harvard Rd &amp; Coolidge Hwy</strong><span class="site-row-sub">Jun 2012 → Aug 2018</span></span><span class="pill pill-removed">Removed</span></button><button type="button" class="site-row" data-focus-site="kipling_11mile"><span class="dot dot-removed"></span><span class="site-row-main"><strong>Kipling Ave &amp; W 11 Mile Rd</strong><span class="site-row-sub">Oct 2012 → Oct 2015</span></span><span class="pill pill-removed">Removed</span></button><button type="button" class="site-row" data-focus-site="webster_griffith"><span class="dot dot-present"></span><span class="site-row-main"><strong>W Webster Rd, east of Griffith Ave</strong><span class="site-row-sub">Installed Oct 2012–Nov 2016</span></span><span class="pill pill-present">Standing</span></button><button type="button" class="site-row" data-focus-site="catalpa_buckingham"><span class="dot dot-never_signed"></span><span class="site-row-main"><strong>Catalpa Dr &amp; Buckingham Ave</strong><span class="site-row-sub">Unsigned (2012–2025)</span></span><span class="pill pill-never_signed">Unsigned</span></button><button type="button" class="site-row" data-focus-site="catalpa_bacon"><span class="dot dot-never_signed"></span><span class="site-row-main"><strong>Catalpa Dr &amp; Bacon Ave</strong><span class="site-row-sub">Unsigned (2007–2025)</span></span><span class="pill pill-never_signed">Unsigned</span></button><button type="button" class="site-row" data-focus-site="webster_bacon"><span class="dot dot-never_signed"></span><span class="site-row-main"><strong>W Webster Rd &amp; Bacon Ave</strong><span class="site-row-sub">Unsigned (2007–2025)</span></span><span class="pill pill-never_signed">Unsigned</span></button><button type="button" class="site-row" data-focus-site="mortenson_princeton"><span class="dot dot-never_signed"></span><span class="site-row-main"><strong>Mortenson Blvd &amp; Princeton Rd</strong><span class="site-row-sub">Unsigned (2007–2025)</span></span><span class="pill pill-never_signed">Unsigned</span></button><button type="button" class="site-row" data-focus-site="coolidge_road_diet"><span class="dot dot-bikelane"></span><span class="site-row-main"><strong>Coolidge Hwy near Catalpa Dr</strong><span class="site-row-sub">Striped Aug 2018 → Sep 2019</span></span><span class="pill pill-bikelane">Bike lanes</span></button>
+            </div>
+          </div>
+        </details>
+
+        <details class="drawer">
+          <summary>Key Public Plans, Ordinances &amp; Milestones (2010–2026)</summary>
+          <div class="drawer-body">
+            <table class="m-table">
+              <tbody>
+                <tr><td class="m-date">2010-10</td><td><strong>Complete Streets Resolution (R-48-10)</strong><div class="m-desc">City Council adopted a policy supporting Complete Streets and directed planning staff to study multimodal routes.</div></td></tr><tr><td class="m-date">2011-10</td><td><strong><a href="https://berkleymi.gov/Parks%20-%20Recreation/Parks.BikePath.pdf" target="_blank" rel="noopener">Bicycle Pathway System Map ↗</a></strong><div class="m-desc">Two-page PDF illustrating the “Berkley Scenic System” loop and “Suburban Interconnecting System” connections, still hosted by the City.</div></td></tr><tr><td class="m-date">2012-05</td><td><strong>Multi-Modal Transportation Plan (R-01-12)</strong><div class="m-desc">Planning Commission amended the Master Plan with a Multi-Modal Transportation element encouraging signed local bike routes.</div></td></tr><tr><td class="m-date">2014-04</td><td><strong><a href="https://berkleymi.gov/Community%20Development/Berkley.Master.Plan.pdf#page=12" target="_blank" rel="noopener">Bike Route Plan Adoption (Motion M-18-14) ↗</a></strong><div class="m-desc">City Council voted 6–0 to adopt Bike Route Recommendations from Planning Commission to City Council (2014, pp. 1–3; Page 2 signed-route map &amp; Page 3 decision points), released via Dec. 2026 FOIA and cross-referenced in the 2021 Master Plan (p. 10).</div></td></tr><tr><td class="m-date">2014-05</td><td><strong><a href="https://berkleymi.gov/Finance/Adopted%20Budget%20for%20Fiscal%20Year%202014-2015.pdf" target="_blank" rel="noopener">FY 2014–15 Capital Improvements Plan ↗</a></strong><div class="m-desc">Scheduled $10,000 for pathway signage in fiscal year 2019–20 rather than immediate installation.</div></td></tr><tr><td class="m-date">2018-03</td><td><strong><a href="https://library.municode.com/mi/berkley/codes/code_of_ordinances?nodeId=PTIICOOR_CH106STSIOTPUPL_ARTVICOST" target="_blank" rel="noopener">Complete Streets Ordinance (O-02-18) ↗</a></strong><div class="m-desc">Codified at City Code Ch. 106, Art. VI (amended in 2023 by O-13-23), guiding street projects to align with an adopted non-motorized network.</div></td></tr><tr><td class="m-date">2019</td><td><strong><a href="https://berkleymi.gov/Community%20Development/Downtown%20Berkley%20Master%20Plan.pdf" target="_blank" rel="noopener">Coolidge Hwy Trial &amp; Downtown Master Plan ↗</a></strong><div class="m-desc">Four-to-three-lane road diet added buffered bike lanes between 11 Mile and 12 Mile; Downtown Master Plan mapped 14 miles as unsigned.</div></td></tr><tr><td class="m-date">2021-11</td><td><strong><a href="https://berkleymi.gov/Community%20Development/Berkley.Master.Plan.pdf" target="_blank" rel="noopener">City of Berkley Master Plan ↗</a></strong><div class="m-desc">Assigned a high-priority 1–3 year action to develop a community-wide pathway plan using sidewalks and roadways.</div></td></tr><tr><td class="m-date">2026-04</td><td><strong>BEAC Bike Route Discussion Maps</strong><div class="m-desc">Environmental Advisory Committee drafted three proposed corridor layers connecting schools, parks, downtown, and neighboring cities.</div></td></tr><tr><td class="m-date">2026-07</td><td><strong><a href="https://berkleymi.portal.civicclerk.com/event/225/files/report/2127" target="_blank" rel="noopener">Citywide Signing &amp; TCO Study ↗</a></strong><div class="m-desc">Council reviewed a consultant-led effort to modernize Permanent Traffic Control Orders and review signing conditions citywide.</div></td></tr><tr><td class="m-date">2026-08</td><td><strong><a href="https://berkleymi.portal.civicclerk.com/event/348/files/agenda/7353" target="_blank" rel="noopener">Micromobility Update (O-11-26) &amp; BEAC Review ↗</a></strong><div class="m-desc">City Council updated bicycle and e-bike ordinances; BEAC shared its proposed route map with Public Safety and Public Works for review.</div></td></tr><tr><td class="m-date">2026-09</td><td><strong><a href="https://berkleymi.portal.civicclerk.com/event/227/files/report/2163" target="_blank" rel="noopener">Coolidge Corridor Study (M-107-26) ↗</a></strong><div class="m-desc">City Council awarded a $187,687 corridor study covering Complete Streets, non-motorized facilities, and wayfinding.</div></td></tr><tr><td class="m-date">2026-12</td><td><strong>Public Records Review Concluded</strong><div class="m-desc">City Clerk’s Office confirmed release of responsive records and certified under state law that historical route TCOs and DPW sign logs do not exist on file.</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details class="drawer">
+          <summary>About &amp; Methodology</summary>
+          <div class="drawer-body">
+            <ul>
+              <li><strong>Municipal records:</strong> City of Berkley plans, budgets, ordinances, meeting packets, and December 2026 FOIA records trace how routes were mapped, adopted, and studied.</li>
+              <li><strong>Street View imagery (2007–2025):</strong> Archived ground-level photos verify where route signs and bike lanes were installed or removed on the street.</li>
+              <li><strong>2026 BEAC discussion maps:</strong> Proposed corridor layers from the Berkley Environmental Advisory Committee show potential links across Berkley and neighboring cities.</li>
+            </ul>
+            <p class="drawer-note">Locations are identified only by intersection or public landmark; no private addresses or individual names are published.</p>
+          </div>
+        </details>
+      </section>
+
+      <footer class="site-footer">
+        Berkley Bike Route History · Compiled from public municipal records, historical street imagery, and the 2026 BEAC discussion map ·
+        Questions or feedback on this page: <a href="mailto:bikeberkley@liketheeggs.com">bikeberkley@liketheeggs.com</a>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged street view photo">
+  <div class="lb-panel">
+    <img id="lb-img" src="" alt="">
+    <div class="lb-bar">
+      <span id="lb-cap"></span>
+      <span class="lb-actions">
+        <a id="lb-link" href="#" target="_blank" rel="noopener">Open in Google Street View ↗</a>
+        <button type="button" id="lb-close">Close</button>
+      </span>
+    </div>
+  </div>
+</div>
+
+<script id="public-data" type="application/json">{"layers":{"route_2011":{"id":"route_2011","label":"2011 Scenic Loop & South Exit","color":"#6d28d9","tooltip":"2011 Bicycle Pathway System: Neighborhood Scenic Loop and south exit to Oak Park (6 signs standing in 2012, gone by 2018).","segments":[[[42.50566,-83.19789],[42.50577,-83.18507],[42.50333,-83.185],[42.50333,-83.17895],[42.50254,-83.17895],[42.50254,-83.17502],[42.49882,-83.17495],[42.49623,-83.17482],[42.49205,-83.17472],[42.49185,-83.18663],[42.48857,-83.18658]],[[42.4986,-83.187],[42.49339,-83.1868],[42.49339,-83.18843],[42.49097,-83.1884],[42.49097,-83.19764],[42.49573,-83.19791],[42.503,-83.19838],[42.503,-83.19789],[42.50566,-83.19789]],[[42.4986,-83.187],[42.49871,-83.18379],[42.49882,-83.17495]]]},"route_2014":{"id":"route_2014","label":"2014 Adopted Plan","color":"#d97706","tooltip":"2014 Adopted Bike Route Plan — City Council Motion M-18-14 (Apr. 21, 2014, 6–0); Bike Route Recommendations from Planning Commission to City Council (2014, p. 2 map).","segments":[[[42.51024,-83.20376],[42.51024,-83.20337],[42.51028,-83.19804],[42.51035,-83.19083]],[[42.51028,-83.19804],[42.50305,-83.19789],[42.50303,-83.19836],[42.49573,-83.19791]],[[42.51035,-83.19083],[42.50314,-83.19068],[42.50314,-83.19036],[42.49586,-83.18996]],[[42.49564,-83.20327],[42.49566,-83.20275],[42.49573,-83.19791],[42.49577,-83.19307],[42.49586,-83.18996],[42.49597,-83.18366],[42.49623,-83.17482],[42.49647,-83.16551]],[[42.49577,-83.19307],[42.48852,-83.19258]],[[42.49623,-83.17482],[42.48992,-83.17467],[42.4888,-83.17463]],[[42.48992,-83.17467],[42.49019,-83.16023],[42.48902,-83.15934]]]},"route_2019":{"id":"route_2019","label":"2019 Coolidge Hwy Bike Lanes","color":"#0284c7","tooltip":"2019 Coolidge Hwy Road Diet: Buffered striped bike lanes added between 11 Mile Rd and 12 Mile Rd.","segments":[[[42.48865,-83.18337],[42.49196,-83.18352],[42.49597,-83.18366],[42.49871,-83.18379],[42.50325,-83.18391]]]},"beac_2026_red":{"id":"beac_2026_red","label":"BEAC 2026: Regional Connections (Catalpa / Buckingham / Mortenson)","color":"#e11d48","tooltip":"BEAC 2026 Core Spine: Connects Southfield & Catalpa Oaks (west), Oak Park via Buckingham (south), Huntington Woods via Mortenson/Scotia (SE), and Royal Oak via Catalpa (east).","segments":[[[42.49562,-83.20394],[42.49566,-83.20275],[42.49573,-83.19791],[42.49577,-83.19307],[42.49586,-83.18996],[42.49597,-83.18366],[42.49623,-83.17482],[42.49647,-83.16551],[42.4965,-83.16443]],[[42.49577,-83.19307],[42.48852,-83.19258],[42.48819,-83.19255]],[[42.49623,-83.17482],[42.48992,-83.17467],[42.4888,-83.17463],[42.48881,-83.17361],[42.48828,-83.17359]]]},"beac_2026_blue":{"id":"beac_2026_blue","label":"BEAC 2026: Wiltshire Neighborhood Alternative","color":"#2563eb","tooltip":"BEAC 2026 Wiltshire Option: Low-traffic east–west alternative to Catalpa Dr between Buckingham Ave and Mortenson Blvd, crossing Coolidge Hwy at a traffic signal.","segments":[[[42.49577,-83.19307],[42.49845,-83.19325],[42.4986,-83.187],[42.49871,-83.18379],[42.49882,-83.17495],[42.49623,-83.17482]]]},"beac_2026_green":{"id":"beac_2026_green","label":"BEAC 2026: North Buckingham Extension","color":"#16a34a","tooltip":"BEAC 2026 North Buckingham Spine: Extends Buckingham Ave north across 12 Mile Rd past Angell and Pattengill Elementary Schools to W Webster Rd (Royal Oak border).","segments":[[[42.49845,-83.19325],[42.50309,-83.19357],[42.50309,-83.19384],[42.51034,-83.19396]]]}},"landmarks":[{"name":"Pattengill Elementary","lines":["Pattengill","Elementary"],"lat":42.5082,"lng":-83.1944,"kind":"school","side":"right"},{"name":"Angell Elementary","lines":["Angell","Elementary"],"lat":42.4998,"lng":-83.1984,"kind":"school","side":"right"},{"name":"Anderson Middle & Community Park","lines":["Anderson Middle","& Community Park"],"lat":42.4948,"lng":-83.1895,"kind":"park","side":"left"},{"name":"Berkley High School","lines":["Berkley High","School"],"lat":42.4953,"lng":-83.1804,"kind":"school","side":"right"},{"name":"Rogers Elementary","lines":["Rogers","Elementary"],"lat":42.4926,"lng":-83.176,"kind":"school","side":"right"},{"name":"Catalpa Oaks County Park","lines":["Catalpa Oaks","County Park"],"lat":42.4947,"lng":-83.205,"kind":"park","side":"right"},{"name":"Downtown Coolidge & City Hall","lines":["Downtown Coolidge","& City Hall"],"lat":42.5023,"lng":-83.1835,"kind":"civic","side":"right"},{"name":"Berkley Public Library","lines":["Berkley Public","Library"],"lat":42.501,"lng":-83.1843,"kind":"civic","side":"left"},{"name":"Oxford Park","lines":["Oxford Park"],"lat":42.4922,"lng":-83.1968,"kind":"park","side":"right"},{"name":"Roseland Park Cemetery","lines":["Roseland Park","Cemetery"],"lat":42.507,"lng":-83.178,"kind":"park","side":"right"}],"ref_streets":[{"label":"W Webster Rd","pts":[[42.5102,-83.204],[42.51055,-83.171]],"lx":42.51035,"ly":-83.195,"rot":0},{"label":"12 Mile Rd","pts":[[42.50298,-83.204],[42.50338,-83.168]],"lx":42.50318,"ly":-83.1945,"rot":0},{"label":"Wiltshire Rd","pts":[[42.49845,-83.1935],[42.49882,-83.1745]],"lx":42.49872,"ly":-83.1805,"rot":0},{"label":"Catalpa Dr","pts":[[42.49562,-83.204],[42.4965,-83.1642]],"lx":42.49622,"ly":-83.1795,"rot":0},{"label":"W 11 Mile Rd","pts":[[42.48842,-83.204],[42.48905,-83.1585]],"lx":42.48862,"ly":-83.1945,"rot":0},{"label":"Greenfield","pts":[[42.5112,-83.2034],[42.4875,-83.2026]],"lx":42.5,"ly":-83.203,"rot":-90},{"label":"Bacon Ave","pts":[[42.5112,-83.1981],[42.4875,-83.1976]],"lx":42.5,"ly":-83.1979,"rot":-90},{"label":"Buckingham","pts":[[42.5112,-83.194],[42.4875,-83.1925]],"lx":42.5045,"ly":-83.1937,"rot":-90},{"label":"Coolidge Hwy","pts":[[42.5112,-83.1841],[42.4875,-83.1833]],"lx":42.5072,"ly":-83.1839,"rot":-90},{"label":"Mortenson","pts":[[42.5032,-83.175],[42.4875,-83.1746]],"lx":42.5,"ly":-83.1749,"rot":-90},{"label":"Woodward Ave","pts":[[42.5055,-83.1725],[42.4882,-83.158]],"lx":42.4982,"ly":-83.1668,"rot":58}],"sites":[{"id":"robina_oxford","name":"Robina Ave & Oxford Rd","subtitle":"SW approach near Community Park","network":"2011_scenic","network_label":"2011 Bicycle Pathway System (Scenic Loop)","status":"removed","status_label":"Signed 2007–2012 · Removed by Aug 2018","window":"Jun 2012 → Aug 2018","sign_type":"MUTCD D11-1 (BIKE ROUTE) + right-arrow plaque","summary":"Guided cyclists turning east from Robina Ave onto Oxford Rd along the neighborhood Scenic Loop toward Community Park. Both the sign and post were removed between June 2012 and August 2018.","lat":42.4928623,"lng":-83.1884772,"captures":[{"date":"2007-09","label":"Sep 2007","status":"present","image":"images/robina_oxford_2007-09_present.jpg","sv_url":"https://www.google.com/maps/@42.492922,-83.1884879,3a,45y,15h,90t/data=!3m8!1e1!3m6!1sHt2Cqq4w46IWYlw7Kw4sXA!2e0!5s20070901T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DHt2Cqq4w46IWYlw7Kw4sXA%26yaw%3D15!7i3328!8i1664","caption":"Green BIKE ROUTE sign with right-arrow plaque below the SLOW sign."},{"date":"2012-06","label":"Jun 2012","status":"present","image":"images/robina_oxford_2012-06_present.jpg","sv_url":"https://www.google.com/maps/@42.4928623,-83.1884772,3a,45y,15h,90t/data=!3m8!1e1!3m6!1sS3xyfNC6XjKhylgyWxj9ZA!2e0!5s20120601T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DS3xyfNC6XjKhylgyWxj9ZA%26yaw%3D15!7i13312!8i6656","caption":"Bike route sign and directional arrow still standing."},{"date":"2018-08","label":"Aug 2018","status":"removed","image":"images/robina_oxford_2018-08_removed.jpg","sv_url":"https://www.google.com/maps/@42.4928623,-83.1884772,3a,45y,15h,90t/data=!3m8!1e1!3m6!1sGU6ZuczNPHxALUk3oRNrmA!2e0!5s20180801T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DGU6ZuczNPHxALUk3oRNrmA%26yaw%3D15!7i16384!8i8192","caption":"Sign and post removed from the curb lawn."},{"date":"2025-07","label":"Jul 2025","status":"removed","image":"images/robina_oxford_2025-07_latest.jpg","sv_url":"https://www.google.com/maps/@42.4928623,-83.1884772,3a,45y,15h,90t/data=!3m8!1e1!3m6!1seCEddplarmBagmwFoh1LSw!2e0!5s20250701T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DeCEddplarmBagmwFoh1LSw%26yaw%3D15!7i16384!8i8192","caption":"Corner remains unsigned in July 2025."}]},{"id":"kipling_oxford","name":"Kipling Ave & Oxford Rd","subtitle":"West approach on Oxford Rd","network":"2011_scenic","network_label":"2011 Bicycle Pathway System (Scenic Loop)","status":"removed","status_label":"Signed 2007–2012 · Removed by Aug 2018","window":"Jun 2012 → Aug 2018","sign_type":"MUTCD D11-1 (BIKE ROUTE) + left-arrow plaque","summary":"Directed eastbound riders turning north from Oxford Rd onto Kipling Ave along the 2011 Scenic Loop. Removed between June 2012 and August 2018.","lat":42.4934272,"lng":-83.1872345,"captures":[{"date":"2012-06","label":"Jun 2012","status":"present","image":"images/kipling_oxford_2012-06_present.jpg","sv_url":"https://www.google.com/maps/@42.4934272,-83.1872345,3a,45y,98h,88t/data=!3m8!1e1!3m6!1sEC3ySepYjXHu-TT59hR6dQ!2e0!5s20120601T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-2%26panoid%3DEC3ySepYjXHu-TT59hR6dQ%26yaw%3D98!7i13312!8i6656","caption":"BIKE ROUTE sign with left-arrow plaque on standalone post."},{"date":"2018-08","label":"Aug 2018","status":"removed","image":"images/kipling_oxford_2018-08_removed.jpg","sv_url":"https://www.google.com/maps/@42.4934272,-83.1872345,3a,45y,98h,88t/data=!3m8!1e1!3m6!1ss7I9A-iXRL8Cy3RywTaVqg!2e0!5s20180801T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-2%26panoid%3Ds7I9A-iXRL8Cy3RywTaVqg%26yaw%3D98!7i16384!8i8192","caption":"Standalone post and sign removed."},{"date":"2025-07","label":"Jul 2025","status":"removed","image":"images/kipling_oxford_2025-07_latest.jpg","sv_url":"https://www.google.com/maps/@42.4934272,-83.1872345,3a,45y,98h,88t/data=!3m8!1e1!3m6!1sFw3pwfiHsL5_W04TnVkKxg!2e0!5s20250701T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-2%26panoid%3DFw3pwfiHsL5_W04TnVkKxg%26yaw%3D98!7i16384!8i8192","caption":"Curb lawn remains unsigned in July 2025."}]},{"id":"edwards_kenmore","name":"Edwards Ave & Kenmore Rd","subtitle":"West approach on Edwards Ave","network":"2011_scenic","network_label":"2011 Bicycle Pathway System (Scenic Loop)","status":"removed","status_label":"Signed 2007–2012 · Removed by Oct 2016","window":"Jun 2012 → Oct 2016","sign_type":"MUTCD D11-1 (BIKE ROUTE) + right-arrow plaque","summary":"Marked the eastbound turn from Edwards Ave south onto Kenmore Rd along the north leg of the 2011 Scenic Loop. Gone by October 2016.","lat":42.5057492,"lng":-83.1855187,"captures":[{"date":"2012-06","label":"Jun 2012","status":"present","image":"images/edwards_kenmore_2012-06_present.jpg","sv_url":"https://www.google.com/maps/@42.5057492,-83.1855187,3a,45y,100h,90t/data=!3m8!1e1!3m6!1smsFuTp3d56J4orvegqK0nQ!2e0!5s20120601T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DmsFuTp3d56J4orvegqK0nQ%26yaw%3D100!7i13312!8i6656","caption":"BIKE ROUTE sign with right-arrow plaque on the curb lawn."},{"date":"2016-10","label":"Oct 2016","status":"removed","image":"images/edwards_kenmore_2016-10_removed.jpg","sv_url":"https://www.google.com/maps/@42.5057492,-83.1855187,3a,45y,100h,90t/data=!3m8!1e1!3m6!1s1aJgAPyxrSZrNTwgzkjKTA!2e0!5s20161001T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3D1aJgAPyxrSZrNTwgzkjKTA%26yaw%3D100!7i13312!8i6656","caption":"Sign and post removed by October 2016."},{"date":"2025-04","label":"Apr 2025","status":"removed","image":"images/edwards_kenmore_2025-04_latest.jpg","sv_url":"https://www.google.com/maps/@42.5057492,-83.1855187,3a,45y,100h,90t/data=!3m8!1e1!3m6!1sHEGytpg9C8WcwulZVgNbJg!2e0!5s20250401T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DHEGytpg9C8WcwulZVgNbJg%26yaw%3D100!7i16384!8i8192","caption":"Corner remains unsigned in April 2025."}]},{"id":"rosemont_mortenson","name":"Rosemont Rd & Mortenson Blvd","subtitle":"West approach behind City Hall","network":"2011_scenic","network_label":"2011 Bicycle Pathway System (Scenic Loop)","status":"removed","status_label":"Signed 2012 · Removed by Aug 2018","window":"Jun 2012 → Aug 2018","sign_type":"MUTCD D11-1 (BIKE ROUTE) + right-arrow plaque","summary":"Marked the northeast turn behind City Hall directing riders south onto Mortenson Blvd. Removed between June 2012 and August 2018.","lat":42.5025266,"lng":-83.175243,"captures":[{"date":"2012-06","label":"Jun 2012","status":"present","image":"images/rosemont_mortenson_2012-06_present.jpg","sv_url":"https://www.google.com/maps/@42.5025266,-83.175243,3a,45y,115h,90t/data=!3m8!1e1!3m6!1sE3sq2ELhv0GxowB3n0ooAg!2e0!5s20120601T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DE3sq2ELhv0GxowB3n0ooAg%26yaw%3D115!7i13312!8i6656","caption":"Green BIKE ROUTE sign with right-arrow plaque on standalone post."},{"date":"2018-08","label":"Aug 2018","status":"removed","image":"images/rosemont_mortenson_2018-08_removed.jpg","sv_url":"https://www.google.com/maps/@42.5025266,-83.175243,3a,45y,115h,90t/data=!3m8!1e1!3m6!1sCHLu4-L0T_U2NKrpnZ_Pgw!2e0!5s20180801T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DCHLu4-L0T_U2NKrpnZ_Pgw%26yaw%3D115!7i16384!8i8192","caption":"Post and bike route sign removed."},{"date":"2025-04","label":"Apr 2025","status":"removed","image":"images/rosemont_mortenson_2025-04_latest.jpg","sv_url":"https://www.google.com/maps/@42.5025266,-83.175243,3a,45y,115h,90t/data=!3m8!1e1!3m6!1sy8GTN_kQRZ6mcDBe4qUhYg!2e0!5s20250401T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3Dy8GTN_kQRZ6mcDBe4qUhYg%26yaw%3D115!7i16384!8i8192","caption":"Corner remains unsigned in April 2025."}]},{"id":"harvard_coolidge","name":"Harvard Rd & Coolidge Hwy","subtitle":"East approach crossing Coolidge Hwy","network":"2011_scenic","network_label":"2011 Bicycle Pathway System (Scenic Loop)","status":"removed","status_label":"Signed 2007–2012 · Removed by Aug 2018","window":"Jun 2012 → Aug 2018","sign_type":"MUTCD D11-1 (BIKE ROUTE) + straight-arrow plaque","summary":"Guided westbound cyclists straight across Coolidge Hwy along the south leg of the 2011 Scenic Loop. Removed between June 2012 and August 2018.","lat":42.4919474,"lng":-83.1829296,"captures":[{"date":"2012-06","label":"Jun 2012","status":"present","image":"images/harvard_coolidge_2012-06_present.jpg","sv_url":"https://www.google.com/maps/@42.4919474,-83.1829296,3a,45y,288h,90t/data=!3m8!1e1!3m6!1skXNUi7xgaYwn4ga074kkJg!2e0!5s20120601T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DkXNUi7xgaYwn4ga074kkJg%26yaw%3D288!7i13312!8i6656","caption":"BIKE ROUTE sign with ahead arrow facing the Coolidge Hwy crossing."},{"date":"2018-08","label":"Aug 2018","status":"removed","image":"images/harvard_coolidge_2018-08_removed.jpg","sv_url":"https://www.google.com/maps/@42.4919474,-83.1829296,3a,45y,288h,90t/data=!3m8!1e1!3m6!1svGL0lLtlzyg2NFg8utvHuw!2e0!5s20180801T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DvGL0lLtlzyg2NFg8utvHuw%26yaw%3D288!7i16384!8i8192","caption":"Sign and post removed from the curb lawn."},{"date":"2025-04","label":"Apr 2025","status":"removed","image":"images/harvard_coolidge_2025-04_latest.jpg","sv_url":"https://www.google.com/maps/@42.4919474,-83.1829296,3a,45y,288h,90t/data=!3m8!1e1!3m6!1sjX2DKIrWGKehdwmciCLYJA!2e0!5s20250401T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DjX2DKIrWGKehdwmciCLYJA%26yaw%3D288!7i16384!8i8192","caption":"Corner remains unsigned in April 2025."}]},{"id":"kipling_11mile","name":"Kipling Ave & W 11 Mile Rd","subtitle":"NE corner, south connection toward Oak Park","network":"2011_scenic","network_label":"2011 Bicycle Pathway System (South Exit)","status":"removed","status_label":"Signed 2007–2012 · Removed by Oct 2015","window":"Oct 2012 → Oct 2015","sign_type":"MUTCD D11-1 (BIKE ROUTE)","summary":"Marked the 2011 map's south connection toward Oak Park. Standing from September 2007 through October 2012; gone by October 2015 — the tightest documented removal window.","lat":42.4887019,"lng":-83.1865115,"captures":[{"date":"2007-09","label":"Sep 2007","status":"present","image":"images/kipling_11mile_2007-09_present.jpg","sv_url":"https://www.google.com/maps/@42.4887019,-83.1865115,3a,45y,3h,90t/data=!3m8!1e1!3m6!1sL4JXSs-3E33cy_Ab27amtQ!2e0!5s20070901T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DL4JXSs-3E33cy_Ab27amtQ%26yaw%3D3!7i3328!8i1664","caption":"Green BIKE ROUTE sign on the east curb just above W 11 Mile Rd."},{"date":"2012-10","label":"Oct 2012","status":"present","image":"images/kipling_11mile_2012-10_present.jpg","sv_url":"https://www.google.com/maps/@42.4887019,-83.1865115,3a,45y,3h,90t/data=!3m8!1e1!3m6!1swJ7xda7XEJJoRnGuwd3AhA!2e0!5s20121001T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DwJ7xda7XEJJoRnGuwd3AhA%26yaw%3D3!7i13312!8i6656","caption":"Last captured pass showing the sign still standing."},{"date":"2015-10","label":"Oct 2015","status":"removed","image":"images/kipling_11mile_2015-10_removed.jpg","sv_url":"https://www.google.com/maps/@42.4886744,-83.1864645,3a,45y,3h,90t/data=!3m8!1e1!3m6!1sKSGzlCTo4iUTawz3GuhhRA!2e0!5s20151001T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DKSGzlCTo4iUTawz3GuhhRA%26yaw%3D3!7i13312!8i6656","caption":"Sign and post removed by October 2015."},{"date":"2025-07","label":"Jul 2025","status":"removed","image":"images/kipling_11mile_2025-07_latest.jpg","sv_url":"https://www.google.com/maps/@42.4887019,-83.1865115,3a,45y,3h,90t/data=!3m8!1e1!3m6!1sUSdgbAhh1U5iDZTxAKUH0w!2e0!5s20250701T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DUSdgbAhh1U5iDZTxAKUH0w%26yaw%3D3!7i16384!8i8192","caption":"Corner remains unsigned in July 2025."}]},{"id":"webster_griffith","name":"W Webster Rd, east of Griffith Ave","subtitle":"South curb (Berkley right-of-way)","network":"2014_plan","network_label":"2014 Adopted Bike Route Plan (M-18-14)","status":"present","status_label":"Installed 2012–2016 · Still standing Sep 2025","window":"Installed Oct 2012–Nov 2016","sign_type":"MUTCD D11-1 (BIKE ROUTE)","summary":"The sole on-street BIKE ROUTE sign found near the 2014 adopted route plan, on the south (Berkley) curb of W Webster Rd just east of the plan's Griffith Ave turn. Absent through October 2012, installed by November 2016, and still standing in September 2025.","lat":42.5104145,"lng":-83.1897851,"captures":[{"date":"2012-10","label":"Oct 2012","status":"no_sign","image":"images/webster_griffith_2012-10_absent.jpg","sv_url":"https://www.google.com/maps/@42.5103869,-83.1897955,3a,45y,112h,90t/data=!3m8!1e1!3m6!1swhodTTQIQOV6GchhWU-4PA!2e0!5s20121001T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DwhodTTQIQOV6GchhWU-4PA%26yaw%3D112!7i13312!8i6656","caption":"No bike route sign on the curb lawn before the 2014 Bike Route Plan was adopted."},{"date":"2016-11","label":"Nov 2016","status":"present","image":"images/webster_griffith_2016-11_present.jpg","sv_url":"https://www.google.com/maps/@42.5103869,-83.1897955,3a,45y,112h,90t/data=!3m8!1e1!3m6!1sk_QuR1HhhgzB_5oZ_j43yQ!2e0!5s20161101T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3Dk_QuR1HhhgzB_5oZ_j43yQ%26yaw%3D112!7i13312!8i6656","caption":"New green BIKE ROUTE sign in place on the Berkley right-of-way."},{"date":"2025-09","label":"Sep 2025","status":"present","image":"images/webster_griffith_2025-09_present.jpg","sv_url":"https://www.google.com/maps/@42.5104145,-83.1897851,3a,45y,112h,90t/data=!3m8!1e1!3m6!1sidRUcdNwXRWdsS6EiJWU8g!2e0!5s20250901T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DidRUcdNwXRWdsS6EiJWU8g%26yaw%3D112!7i16384!8i8192","caption":"Sign remains standing in September 2025."}]},{"id":"catalpa_buckingham","name":"Catalpa Dr & Buckingham Ave","subtitle":"2014 Plan decision point","network":"2014_plan","network_label":"2014 Adopted Bike Route Plan (M-18-14)","status":"never_signed","status_label":"No bike route sign installed (2012–2025)","window":"Unsigned (2012–2025)","sign_type":"None installed","summary":"Listed as a wayfinding decision point in the 2014 Bike Route Plan; no bike route or wayfinding sign was installed in imagery from 2012 to 2025.","lat":42.4958917,"lng":-83.1931387,"captures":[{"date":"2018-08","label":"Aug 2018","status":"never_signed","image":"images/catalpa_buckingham_2018-08_unsigned.jpg","sv_url":"https://www.google.com/maps/@42.4958917,-83.1931387,3a,60y,90h,90t/data=!3m8!1e1!3m6!1sXdqZasntB9woYq-aEV6Q1w!2e0!5s20180801T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DXdqZasntB9woYq-aEV6Q1w%26yaw%3D90!7i16384!8i8192","caption":"No bike route or wayfinding sign at this turn."},{"date":"2025-10","label":"Oct 2025","status":"never_signed","image":"images/catalpa_buckingham_2025-10_unsigned.jpg","sv_url":"https://www.google.com/maps/@42.4958917,-83.1931387,3a,60y,90h,90t/data=!3m8!1e1!3m6!1s2Gkj9RAZvvTD0ngRd9XLJA!2e0!5s20251001T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3D2Gkj9RAZvvTD0ngRd9XLJA%26yaw%3D90!7i16384!8i8192","caption":"Intersection remains unsigned in October 2025."}]},{"id":"catalpa_bacon","name":"Catalpa Dr & Bacon Ave","subtitle":"Shared 2011 loop & 2014 Plan turn","network":"2014_plan","network_label":"2014 Adopted Bike Route Plan (M-18-14)","status":"never_signed","status_label":"No bike route sign installed (2007–2025)","window":"Unsigned (2007–2025)","sign_type":"None installed","summary":"Shared crossing on both the 2011 Scenic Loop and the 2014 Bike Route Plan. No bike route sign appeared in imagery from 2007 to 2025.","lat":42.4957285,"lng":-83.1977512,"captures":[{"date":"2016-07","label":"Jul 2016","status":"never_signed","image":"images/catalpa_bacon_2016-07_unsigned.jpg","sv_url":"https://www.google.com/maps/@42.4957285,-83.1977512,3a,60y,90h,90t/data=!3m8!1e1!3m6!1s_8PC36APq5eAnpZJdvXetQ!2e0!5s20160701T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3D_8PC36APq5eAnpZJdvXetQ%26yaw%3D90!7i13312!8i6656","caption":"No bike route signage installed."},{"date":"2025-09","label":"Sep 2025","status":"never_signed","image":"images/catalpa_bacon_2025-09_unsigned.jpg","sv_url":"https://www.google.com/maps/@42.4957285,-83.1977512,3a,60y,90h,90t/data=!3m8!1e1!3m6!1sRXJCZI2DbxoaxsJi3G8Mrw!2e0!5s20250901T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DRXJCZI2DbxoaxsJi3G8Mrw%26yaw%3D90!7i16384!8i8192","caption":"Intersection remains unsigned in September 2025."}]},{"id":"webster_bacon","name":"W Webster Rd & Bacon Ave","subtitle":"NW turn of 2014 Adopted Plan","network":"2014_plan","network_label":"2014 Adopted Bike Route Plan (M-18-14)","status":"never_signed","status_label":"No bike route sign installed (2007–2025)","window":"Unsigned (2007–2025)","sign_type":"None installed","summary":"Northwest turn connecting W Webster Rd and Bacon Ave in the 2014 adopted plan; unsigned across all inspected passes from 2007 to 2025.","lat":42.5102561,"lng":-83.1980984,"captures":[{"date":"2018-08","label":"Aug 2018","status":"never_signed","image":"images/webster_bacon_2018-08_unsigned.jpg","sv_url":"https://www.google.com/maps/@42.5102561,-83.1980984,3a,60y,145h,90t/data=!3m8!1e1!3m6!1sAm-0UO5XSugpBcPWBKLCEQ!2e0!5s20180801T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DAm-0UO5XSugpBcPWBKLCEQ%26yaw%3D145!7i16384!8i8192","caption":"No bike route sign at the W Webster & Bacon turn."},{"date":"2025-10","label":"Oct 2025","status":"never_signed","image":"images/webster_bacon_2025-10_unsigned.jpg","sv_url":"https://www.google.com/maps/@42.5102561,-83.1980984,3a,60y,145h,90t/data=!3m8!1e1!3m6!1sDxqJw-n1Pf29Soc45RVbOw!2e0!5s20251001T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DDxqJw-n1Pf29Soc45RVbOw%26yaw%3D145!7i16384!8i8192","caption":"Corner remains unsigned in October 2025."}]},{"id":"mortenson_princeton","name":"Mortenson Blvd & Princeton Rd","subtitle":"SE turn of 2014 Adopted Plan","network":"2014_plan","network_label":"2014 Adopted Bike Route Plan (M-18-14)","status":"never_signed","status_label":"No bike route sign installed (2007–2025)","window":"Unsigned (2007–2025)","sign_type":"None installed","summary":"Southeast turn linking Mortenson Blvd to Princeton Rd and the Woodward alley in the 2014 adopted plan; remained unsigned through 2025.","lat":42.4897566,"lng":-83.1746757,"captures":[{"date":"2018-08","label":"Aug 2018","status":"never_signed","image":"images/mortenson_princeton_2018-08_unsigned.jpg","sv_url":"https://www.google.com/maps/@42.4897793,-83.1747223,3a,60y,270h,90t/data=!3m8!1e1!3m6!1sW0mapw9o_rWVpMWuqp9lJA!2e0!5s20180801T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DW0mapw9o_rWVpMWuqp9lJA%26yaw%3D270!7i16384!8i8192","caption":"No bike route sign installed."},{"date":"2025-04","label":"Apr 2025","status":"never_signed","image":"images/mortenson_princeton_2025-04_unsigned.jpg","sv_url":"https://www.google.com/maps/@42.4897566,-83.1746757,3a,60y,270h,90t/data=!3m8!1e1!3m6!1slsqTkurse-T2LVsl4gGyAA!2e0!5s20250401T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DlsqTkurse-T2LVsl4gGyAA%26yaw%3D270!7i16384!8i8192","caption":"Corner remains unsigned in April 2025."}]},{"id":"coolidge_road_diet","name":"Coolidge Hwy near Catalpa Dr","subtitle":"Downtown corridor reconfiguration","network":"2019_coolidge","network_label":"Coolidge Hwy Road Diet (2019)","status":"bikelane","status_label":"4 lanes (2018) → Buffered bike lanes (2019–2025)","window":"Striped Aug 2018 → Sep 2019","sign_type":"Buffered striped bike lanes + pavement markings","summary":"Following a 2019 lane-reconfiguration trial approved by City Council, Coolidge Hwy shifted from four undivided lanes to three lanes with buffered bike lanes on both sides.","lat":42.4945015,"lng":-83.1835992,"captures":[{"date":"2018-08","label":"Aug 2018","status":"absent","image":"images/coolidge_road_diet_2018-08_pre.jpg","sv_url":"https://www.google.com/maps/@42.4945221,-83.1836754,3a,75y,192h,90t/data=!3m8!1e1!3m6!1s040j9RXaoenPPIYHUvGqAQ!2e0!5s20180801T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3D040j9RXaoenPPIYHUvGqAQ%26yaw%3D192!7i16384!8i8192","caption":"Pre-project four-lane road with no bike lanes."},{"date":"2019-09","label":"Sep 2019","status":"bikelane","image":"images/coolidge_road_diet_2019-09_bikelane.jpg","sv_url":"https://www.google.com/maps/@42.4944813,-83.1835668,3a,75y,192h,90t/data=!3m8!1e1!3m6!1sQw94v7Z1Uio00JjOlobi0A!2e0!5s20190901T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DQw94v7Z1Uio00JjOlobi0A%26yaw%3D192!7i16384!8i8192","caption":"Three-lane road diet with buffered bike lanes on both sides."},{"date":"2025-04","label":"Apr 2025","status":"bikelane","image":"images/coolidge_road_diet_2025-04_bikelane.jpg","sv_url":"https://www.google.com/maps/@42.4945015,-83.1835992,3a,75y,192h,90t/data=!3m8!1e1!3m6!1stGWL9qbHHVnoVzua42cJwg!2e0!5s20250401T000000!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DtGWL9qbHHVnoVzua42cJwg%26yaw%3D192!7i16384!8i8192","caption":"Buffered bike lanes remain maintained in April 2025."}]}],"chapters":[{"id":"ch-1","step":"1","era":"2007–2011","title":"The Early “Scenic System” Loop","map_state":{"layers":{"route_2011":"solid"},"highlight":["robina_oxford","kipling_oxford","edwards_kenmore","rosemont_mortenson","harvard_coolidge","kipling_11mile"],"show_landmarks":true,"bounds":[[42.4878,-83.199],[42.5068,-83.1735]]}},{"id":"ch-2","step":"2","era":"2010–2014","title":"Complete Streets & the 2014 Plan","map_state":{"layers":{"route_2014":"solid"},"highlight":["webster_griffith","webster_bacon","catalpa_bacon","catalpa_buckingham","mortenson_princeton"],"show_landmarks":true,"bounds":[[42.4876,-83.2045],[42.5112,-83.158]]}},{"id":"ch-3","step":"3","era":"2012–2018","title":"The 2011 Loop Goes Unsigned","map_state":{"layers":{"route_2011":"dashed"},"highlight":["robina_oxford","kipling_oxford","edwards_kenmore","rosemont_mortenson","harvard_coolidge","kipling_11mile"],"show_landmarks":true,"bounds":[[42.4878,-83.199],[42.5068,-83.1735]]}},{"id":"ch-4","step":"4","era":"2018–2023","title":"Complete Streets & Coolidge Lanes","map_state":{"layers":{"route_2019":"solid"},"highlight":["coolidge_road_diet"],"show_landmarks":true,"bounds":[[42.4882,-83.1895],[42.5038,-83.1775]]}},{"id":"ch-5","step":"5","era":"2026","title":"City Studies & Public Records","map_state":{"layers":{"route_2011":"dashed","route_2014":"dashed","route_2019":"solid"},"highlight":["robina_oxford","kipling_oxford","edwards_kenmore","rosemont_mortenson","harvard_coolidge","kipling_11mile","webster_griffith","catalpa_buckingham","catalpa_bacon","webster_bacon","mortenson_princeton","coolidge_road_diet"],"show_landmarks":true,"bounds":[[42.4876,-83.2045],[42.5112,-83.158]]}},{"id":"ch-6","step":"6","era":"2026","title":"BEAC’s Proposed Route Network","map_state":{"layers":{"route_2019":"solid","beac_2026_red":"solid","beac_2026_blue":"solid","beac_2026_green":"solid"},"highlight":[],"show_landmarks":true,"bounds":[[42.4872,-83.2065],[42.5112,-83.164]]}}]}</script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+(() => {
+  const DATA = JSON.parse(document.getElementById("public-data").textContent);
+  const SITES = Object.fromEntries(DATA.sites.map(s => [s.id, s]));
+  const CHAPTERS = DATA.chapters;
+  const CHAPTER_BY_ID = Object.fromEntries(CHAPTERS.map(c => [c.id, c]));
+
+  const STATUS_COLOR = {
+    removed: "#b91c1c",
+    present: "#15803d",
+    never_signed: "#64748b",
+    bikelane: "#0284c7"
+  };
+  const STATUS_SHORT = {
+    removed: "Removed",
+    present: "Standing",
+    never_signed: "Unsigned",
+    bikelane: "Bike lanes"
+  };
+
+  const mapPane = document.getElementById("map-pane");
+  const useMapLibre = Boolean(window.maplibregl && typeof window.maplibregl.Map === "function");
+  if (window.matchMedia("(max-width: 959px)").matches) {
+    document.getElementById("map-legend").removeAttribute("open");
+  }
+
+  let activeChapterId = CHAPTERS[0].id;
+  let layerMode = "sync"; // sync | beac_2026 | beac_red | beac_blue | beac_green | beac_compare | route_2011 | route_2014 | route_2019 | all
+  let selectedSiteId = null;
+  let suppressObserverUntil = 0;
+
+  const STYLES = {
+    light: "https://tiles.openfreemap.org/styles/positron",
+    osm: "https://tiles.openfreemap.org/styles/liberty"
+  };
+  const OSM_RASTER_STYLE = {
+    version: 8,
+    sources: {
+      osm: {
+        type: "raster",
+        tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+        tileSize: 256,
+        attribution: "&copy; OpenStreetMap contributors"
+      }
+    },
+    layers: [{ id: "osm-raster", type: "raster", source: "osm" }]
+  };
+
+  let mlMap = null;
+  let mlStyleReady = false;
+  let mlUsingRasterFallback = false;
+  let currentBase = "light";
+  let loadedMlStyle = "light";
+  const mlMarkerEls = {};
+  const mlLandmarkEls = [];
+  const mlHoverBound = new Set();
+  let mlPopup = null;
+
+  const svgRoutes = {};
+  const svgMarkers = {};
+  let svgLandmarkGroup = null;
+
+  function projectToSvg(lat, lng) {
+    const minLat = 42.4864, maxLat = 42.5122;
+    const minLng = -83.2078, maxLng = -83.1575;
+    const x = ((lng - minLng) / (maxLng - minLng)) * 800;
+    const y = (1 - (lat - minLat) / (maxLat - minLat)) * 700;
+    return [x, y];
+  }
+
+  function installRouteLayers() {
+    if (!mlMap) return;
+    Object.values(DATA.layers).forEach(layer => {
+      const srcId = `src-${layer.id}`;
+      const solidId = `solid-${layer.id}`;
+      const dashId = `dash-${layer.id}`;
+      const hitId = `hit-${layer.id}`;
+      const baseWeight = layer.id === "route_2019" ? 6 : (layer.id === "beac_2026_red" ? 5.5 : 4.5);
+
+      if (!mlMap.getSource(srcId)) {
+        mlMap.addSource(srcId, {
+          type: "geojson",
+          data: {
+            type: "Feature",
+            properties: { id: layer.id },
+            geometry: {
+              type: "MultiLineString",
+              coordinates: layer.segments.map(seg => seg.map(p => [p[1], p[0]]))
+            }
+          }
+        });
+      }
+      if (!mlMap.getLayer(solidId)) {
+        mlMap.addLayer({
+          id: solidId,
+          type: "line",
+          source: srcId,
+          layout: { "line-cap": "round", "line-join": "round" },
+          paint: {
+            "line-color": layer.color,
+            "line-width": baseWeight,
+            "line-opacity": 0
+          }
+        });
+      }
+      if (!mlMap.getLayer(dashId)) {
+        mlMap.addLayer({
+          id: dashId,
+          type: "line",
+          source: srcId,
+          layout: { "line-cap": "round", "line-join": "round" },
+          paint: {
+            "line-color": layer.color,
+            "line-width": 4,
+            "line-dasharray": [2, 2],
+            "line-opacity": 0
+          }
+        });
+      }
+      if (!mlMap.getLayer(hitId)) {
+        mlMap.addLayer({
+          id: hitId,
+          type: "line",
+          source: srcId,
+          layout: { "line-cap": "round", "line-join": "round" },
+          paint: {
+            "line-color": layer.color,
+            "line-width": 16,
+            "line-opacity": 0
+          }
+        });
+      }
+      if (!mlHoverBound.has(hitId)) {
+        mlHoverBound.add(hitId);
+        mlMap.on("mousemove", hitId, e => {
+          const st = effectiveState();
+          const mode = (st.layers && st.layers[layer.id]) || "hidden";
+          if (mode === "hidden") return;
+          mlMap.getCanvas().style.cursor = "pointer";
+          if (mlPopup) {
+            mlPopup.setLngLat(e.lngLat).setText(layer.tooltip || layer.label).addTo(mlMap);
+          }
+        });
+        mlMap.on("mouseleave", hitId, () => {
+          mlMap.getCanvas().style.cursor = "";
+          if (mlPopup) mlPopup.remove();
+        });
+      }
+    });
+  }
+
+  function setBasemap(mode) {
+    const wasSvg = currentBase === "svg";
+    if (mode === "svg" || !mlMap) {
+      currentBase = "svg";
+      mapPane.classList.add("is-svg");
+      document.querySelectorAll(".basemap-switch button[data-base]").forEach(b =>
+        b.classList.toggle("is-active", b.dataset.base === currentBase)
+      );
+      applyMapState(false);
+      return;
+    }
+    const styleChanged = loadedMlStyle !== mode;
+    currentBase = mode;
+    mapPane.classList.remove("is-svg");
+    mlMap.resize();
+    document.querySelectorAll(".basemap-switch button[data-base]").forEach(b =>
+      b.classList.toggle("is-active", b.dataset.base === currentBase)
+    );
+    if (styleChanged && STYLES[mode]) {
+      loadedMlStyle = mode;
+      mlStyleReady = false;
+      mlUsingRasterFallback = false;
+      const onStyleReady = () => {
+        if (loadedMlStyle !== mode) return;
+        mlMap.resize();
+        installRouteLayers();
+        mlStyleReady = true;
+        applyMapState(wasSvg);
+      };
+      mlMap.once("style.load", onStyleReady);
+      mlMap.setStyle(STYLES[mode], { diff: false });
+    } else {
+      applyMapState(wasSvg);
+    }
+  }
+
+  function initMapLibre() {
+    const isDesktop = window.matchMedia("(min-width: 960px)").matches;
+    mlMap = new maplibregl.Map({
+      container: "map",
+      style: STYLES.light,
+      center: [-83.1865, 42.4992],
+      zoom: 13.4,
+      minZoom: 8.5,
+      maxZoom: 19,
+      scrollZoom: isDesktop,
+      touchZoomRotate: true,
+      attributionControl: true
+    });
+    mlMap.addControl(new maplibregl.NavigationControl({ showCompass: true }), "top-right");
+    mlMap.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "imperial" }), "bottom-right");
+    mlPopup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 10 });
+
+    // Keep wheel zoom enabled on desktop only so mobile scrolling stays smooth
+    const mqDesktop = window.matchMedia("(min-width: 960px)");
+    const syncScrollZoom = e => {
+      if (!mlMap) return;
+      if (e.matches) mlMap.scrollZoom.enable();
+      else mlMap.scrollZoom.disable();
+    };
+    if (mqDesktop.addEventListener) mqDesktop.addEventListener("change", syncScrollZoom);
+
+    mlMap.on("zoom", updateZoomVisibility);
+    mlMap.on("moveend", updateZoomVisibility);
+
+    mlMap.on("error", () => {
+      if (!mlStyleReady && !mlUsingRasterFallback && currentBase !== "svg") {
+        mlUsingRasterFallback = true;
+        mlMap.setStyle(OSM_RASTER_STYLE);
+        mlMap.once("style.load", () => {
+          installRouteLayers();
+          mlStyleReady = true;
+          applyMapState(true);
+        });
+      }
+    });
+
+    mlMap.on("load", () => {
+      installRouteLayers();
+      mlStyleReady = true;
+      applyMapState(true);
+    });
+
+    DATA.sites.forEach(site => {
+      const el = document.createElement("div");
+      el.className = "pin-marker";
+      el.title = site.name;
+      el.setAttribute("role", "button");
+      el.setAttribute("aria-label", `${site.name} (${STATUS_SHORT[site.status]})`);
+      el.innerHTML = `<div class="pin-core" style="background:${STATUS_COLOR[site.status]}"></div>`;
+      el.addEventListener("mouseenter", () => {
+        if (mlPopup) {
+          mlPopup
+            .setLngLat([site.lng, site.lat])
+            .setHTML(`<strong>${site.name}</strong><br>${STATUS_SHORT[site.status]}`)
+            .addTo(mlMap);
+        }
+      });
+      el.addEventListener("mouseleave", () => {
+        if (mlPopup) mlPopup.remove();
+      });
+      el.addEventListener("click", ev => {
+        ev.stopPropagation();
+        selectSite(site.id, true);
+      });
+      new maplibregl.Marker({ element: el }).setLngLat([site.lng, site.lat]).addTo(mlMap);
+      mlMarkerEls[site.id] = el;
+    });
+
+    DATA.landmarks.forEach(lm => {
+      const el = document.createElement("div");
+      const kindCls = lm.kind === "park" ? " lm-park" : lm.kind === "civic" ? " lm-civic" : "";
+      const sideCls = lm.side === "left" ? " lm-left" : "";
+      el.className = `lm-marker${kindCls}${sideCls} is-hidden`;
+      const dot = document.createElement("span");
+      dot.className = "lm-dot";
+      const lbl = document.createElement("span");
+      lbl.className = "lm-label";
+      const lines = Array.isArray(lm.lines) && lm.lines.length ? lm.lines : [lm.name];
+      lines.forEach((line, idx) => {
+        if (idx > 0) lbl.appendChild(document.createElement("br"));
+        lbl.appendChild(document.createTextNode(line));
+      });
+      el.appendChild(dot);
+      el.appendChild(lbl);
+      const isLeft = lm.side === "left";
+      new maplibregl.Marker({
+        element: el,
+        anchor: isLeft ? "right" : "left",
+        offset: isLeft ? [4, 0] : [-4, 0]
+      }).setLngLat([lm.lng, lm.lat]).addTo(mlMap);
+      mlLandmarkEls.push(el);
+    });
+  }
+
+  function svgEl(tag, attrs = {}) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+    return el;
+  }
+
+  function initSvgFallback() {
+    const svg = document.getElementById("svg-map");
+    if (svg.childNodes.length) return;
+    svg.appendChild(svgEl("rect", { x: 0, y: 0, width: 800, height: 700, fill: "#edf1f5" }));
+
+    const stGroup = svgEl("g", { stroke: "#cbd5e1", "stroke-width": 2, fill: "none" });
+    const lblGroup = svgEl("g", {
+      fill: "#64748b",
+      "font-size": 10.5,
+      "font-family": "-apple-system, BlinkMacSystemFont, sans-serif",
+      "font-weight": 600
+    });
+    DATA.ref_streets.forEach(st => {
+      const d = st.pts.map((p, i) => {
+        const [x, y] = projectToSvg(p[0], p[1]);
+        return `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(" ");
+      stGroup.appendChild(svgEl("path", { d }));
+      const [lx, ly] = projectToSvg(st.lx, st.ly);
+      const t = svgEl("text", {
+        x: lx.toFixed(1),
+        y: (ly - 5).toFixed(1),
+        transform: st.rot ? `rotate(${st.rot} ${lx.toFixed(1)} ${ly.toFixed(1)})` : ""
+      });
+      t.textContent = st.label;
+      lblGroup.appendChild(t);
+    });
+    svg.appendChild(stGroup);
+    svg.appendChild(lblGroup);
+
+    Object.values(DATA.layers).forEach(layer => {
+      const w = layer.id === "route_2019" ? 6 : (layer.id === "beac_2026_red" ? 5.5 : 4.5);
+      const g = svgEl("g", { fill: "none", stroke: layer.color, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" });
+      const title = svgEl("title");
+      title.textContent = layer.tooltip || layer.label;
+      g.appendChild(title);
+      layer.segments.forEach(seg => {
+        const d = seg.map((p, i) => {
+          const [x, y] = projectToSvg(p[0], p[1]);
+          return `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(" ");
+        g.appendChild(svgEl("path", { d }));
+      });
+      svg.appendChild(g);
+      svgRoutes[layer.id] = g;
+    });
+
+    svgLandmarkGroup = svgEl("g", { opacity: "1", "pointer-events": "none" });
+    DATA.landmarks.forEach(lm => {
+      const [cx, cy] = projectToSvg(lm.lat, lm.lng);
+      const fill = lm.kind === "park" ? "#15803d" : lm.kind === "civic" ? "#1e3a5f" : "#334155";
+      const textFill = lm.kind === "park" ? "#14532d" : lm.kind === "civic" ? "#1e3a5f" : "#334155";
+      svgLandmarkGroup.appendChild(svgEl("rect", {
+        x: (cx - 3.25).toFixed(1),
+        y: (cy - 3.25).toFixed(1),
+        width: 6.5,
+        height: 6.5,
+        rx: 1.5,
+        fill,
+        stroke: "#fff",
+        "stroke-width": 1.3
+      }));
+      const isLeft = lm.side === "left";
+      const lines = Array.isArray(lm.lines) && lm.lines.length ? lm.lines : [lm.name];
+      const lineH = 11.2;
+      const startY = cy - ((lines.length - 1) * lineH) / 2 + 3.4;
+      const tx = isLeft ? cx - 6.5 : cx + 6.5;
+      const t = svgEl("text", {
+        x: tx.toFixed(1),
+        y: startY.toFixed(1),
+        fill: textFill,
+        "text-anchor": isLeft ? "end" : "start",
+        "font-size": 10,
+        "font-weight": 650,
+        "font-family": "-apple-system, BlinkMacSystemFont, sans-serif",
+        "paint-order": "stroke",
+        stroke: "rgba(255,255,255,0.94)",
+        "stroke-width": 3,
+        "stroke-linejoin": "round"
+      });
+      lines.forEach((line, idx) => {
+        const ts = svgEl("tspan", {
+          x: tx.toFixed(1),
+          dy: idx === 0 ? "0" : lineH.toFixed(1)
+        });
+        ts.textContent = line;
+        t.appendChild(ts);
+      });
+      svgLandmarkGroup.appendChild(t);
+    });
+    svg.appendChild(svgLandmarkGroup);
+
+    DATA.sites.forEach(site => {
+      const [cx, cy] = projectToSvg(site.lat, site.lng);
+      const g = svgEl("g", { style: "cursor:pointer" });
+      const c = svgEl("circle", {
+        cx: cx.toFixed(1),
+        cy: cy.toFixed(1),
+        r: 8.5,
+        fill: STATUS_COLOR[site.status],
+        stroke: "#fff",
+        "stroke-width": 2.2
+      });
+      const title = svgEl("title");
+      title.textContent = `${site.name} (${STATUS_SHORT[site.status]})`;
+      g.appendChild(title);
+      g.appendChild(c);
+      g.addEventListener("click", () => selectSite(site.id, false));
+      svg.appendChild(g);
+      svgMarkers[site.id] = { g, c };
+    });
+  }
+
+  initSvgFallback();
+  if (useMapLibre) {
+    try { initMapLibre(); } catch (_err) { setBasemap("svg"); }
+  } else {
+    setBasemap("svg");
+  }
+
+  function effectiveState() {
+    if (layerMode === "sync") return CHAPTER_BY_ID[activeChapterId].map_state;
+    if (layerMode === "beac_2026") {
+      return {
+        layers: { route_2019: "solid", beac_2026_red: "solid", beac_2026_blue: "solid", beac_2026_green: "solid" },
+        highlight: [],
+        show_landmarks: true,
+        bounds: [[42.4872, -83.2065], [42.5112, -83.1665]]
+      };
+    }
+    if (layerMode === "beac_red") {
+      return {
+        layers: { beac_2026_red: "solid", beac_2026_blue: "faded", beac_2026_green: "faded" },
+        highlight: [],
+        show_landmarks: true,
+        bounds: [[42.4872, -83.2065], [42.4995, -83.1665]]
+      };
+    }
+    if (layerMode === "beac_blue") {
+      return {
+        layers: { beac_2026_red: "faded", beac_2026_blue: "solid", route_2019: "faded" },
+        highlight: [],
+        show_landmarks: true,
+        bounds: [[42.4935, -83.1965], [42.5015, -83.1720]]
+      };
+    }
+    if (layerMode === "beac_green") {
+      return {
+        layers: { beac_2026_red: "faded", beac_2026_green: "solid" },
+        highlight: [],
+        show_landmarks: true,
+        bounds: [[42.4955, -83.2020], [42.5112, -83.1880]]
+      };
+    }
+    if (layerMode === "beac_compare") {
+      return {
+        layers: {
+          route_2011: "dashed",
+          route_2019: "solid",
+          beac_2026_red: "solid",
+          beac_2026_blue: "solid",
+          beac_2026_green: "solid"
+        },
+        highlight: ["robina_oxford", "kipling_oxford", "edwards_kenmore", "rosemont_mortenson", "harvard_coolidge", "kipling_11mile"],
+        show_landmarks: true,
+        bounds: [[42.4872, -83.2065], [42.5112, -83.1665]]
+      };
+    }
+    if (layerMode === "all") {
+      return {
+        layers: {
+          route_2011: "dashed",
+          route_2014: "dashed",
+          route_2019: "solid",
+          beac_2026_red: "solid",
+          beac_2026_blue: "solid",
+          beac_2026_green: "solid"
+        },
+        highlight: DATA.sites.map(s => s.id),
+        show_landmarks: true,
+        bounds: [[42.4872, -83.2065], [42.5112, -83.1580]]
+      };
+    }
+    const hi = DATA.sites
+      .filter(s =>
+        (layerMode === "route_2011" && s.network === "2011_scenic") ||
+        (layerMode === "route_2014" && s.network === "2014_plan") ||
+        (layerMode === "route_2019" && s.network === "2019_coolidge")
+      )
+      .map(s => s.id);
+    return {
+      layers: {
+        route_2011: layerMode === "route_2011" ? "solid" : "hidden",
+        route_2014: layerMode === "route_2014" ? "solid" : "hidden",
+        route_2019: layerMode === "route_2019" ? "solid" : "hidden"
+      },
+      highlight: hi,
+      show_landmarks: true,
+      bounds: layerMode === "route_2019"
+        ? [[42.4882, -83.1895], [42.5038, -83.1775]]
+        : layerMode === "route_2014"
+          ? [[42.4876, -83.2045], [42.5112, -83.1580]]
+          : [[42.4876, -83.2036], [42.5112, -83.1635]]
+    };
+  }
+
+  function updateZoomVisibility() {
+    if (!mlMap) return;
+    const z = mlMap.getZoom();
+    const st = effectiveState();
+    const showLm = Boolean(st.show_landmarks && z >= 11.8);
+    mlLandmarkEls.forEach(el => {
+      el.classList.toggle("is-hidden", !showLm);
+    });
+  }
+
+  function applyMapState(doFitBounds = true) {
+    const st = effectiveState();
+    const hiSet = new Set(st.highlight || []);
+    const pulseRemoved = activeChapterId === "ch-3" && layerMode === "sync";
+
+    if (mlMap) {
+      if (mlStyleReady) {
+        Object.keys(DATA.layers).forEach(id => {
+          const mode = (st.layers && st.layers[id]) || "hidden";
+          const solidId = `solid-${id}`;
+          const dashId = `dash-${id}`;
+          const baseWeight = id === "route_2019" ? 6 : (id === "beac_2026_red" ? 5.5 : 4.5);
+          if (mlMap.getLayer(solidId)) {
+            const op = mode === "solid" ? 0.94 : mode === "faded" ? 0.25 : 0;
+            mlMap.setPaintProperty(solidId, "line-opacity", op);
+            mlMap.setPaintProperty(solidId, "line-width", mode === "faded" ? 3.5 : baseWeight);
+          }
+          if (mlMap.getLayer(dashId)) {
+            mlMap.setPaintProperty(dashId, "line-opacity", mode === "dashed" ? 0.86 : 0);
+          }
+        });
+      }
+      Object.entries(mlMarkerEls).forEach(([id, el]) => {
+        const isHi = hiSet.has(id);
+        const isSel = id === selectedSiteId;
+        el.classList.toggle("is-dim", !isHi && !isSel);
+        el.classList.toggle("is-hi", isHi && !isSel);
+        el.classList.toggle("is-selected", isSel);
+        el.classList.toggle("is-pulse", pulseRemoved && SITES[id].status === "removed" && !isSel);
+      });
+      updateZoomVisibility();
+      if (doFitBounds && st.bounds && currentBase !== "svg") {
+        const mlBounds = [
+          [st.bounds[0][1], st.bounds[0][0]],
+          [st.bounds[1][1], st.bounds[1][0]]
+        ];
+        const pad = window.matchMedia("(max-width: 959px)").matches ? 24 : 48;
+        mlMap.fitBounds(mlBounds, { padding: pad, duration: 650, maxZoom: 15.2 });
+      }
+    }
+
+    Object.entries(svgRoutes).forEach(([id, g]) => {
+      const mode = (st.layers && st.layers[id]) || "hidden";
+      g.setAttribute("opacity", mode === "hidden" ? "0" : mode === "faded" ? "0.24" : "0.95");
+      g.setAttribute("stroke-dasharray", mode === "dashed" ? "9 8" : "");
+    });
+    Object.entries(svgMarkers).forEach(([id, obj]) => {
+      const isHi = hiSet.has(id);
+      const isSel = id === selectedSiteId;
+      obj.g.setAttribute("opacity", (isHi || isSel) ? "1" : "0.22");
+      obj.c.setAttribute("r", isSel ? "11.5" : isHi ? "9.5" : "6.5");
+      obj.c.setAttribute("stroke", isSel ? "#0f172a" : "#fff");
+    });
+    if (svgLandmarkGroup) {
+      svgLandmarkGroup.setAttribute("opacity", st.show_landmarks ? "1" : "0");
+    }
+  }
+
+  function setActiveChapter(id, doFitBounds = true) {
+    if (!CHAPTER_BY_ID[id]) return;
+    activeChapterId = id;
+    const idx = CHAPTERS.findIndex(c => c.id === id);
+    const pf = document.getElementById("progress-fill");
+    pf.style.width = `${((idx + 1) / CHAPTERS.length) * 100}%`;
+    pf.style.background = id === "ch-6" ? "#be123c" : "var(--accent)";
+    document.querySelectorAll(".chapter").forEach(el => el.classList.toggle("is-active", el.id === id));
+    document.querySelectorAll(".step-btn").forEach(btn => {
+      const on = btn.dataset.jump === id;
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-current", on ? "step" : "false");
+    });
+    if (layerMode === "sync") applyMapState(doFitBounds);
+  }
+
+  function setLayerMode(mode) {
+    layerMode = mode;
+    document.querySelectorAll(".map-controls button").forEach(b =>
+      b.classList.toggle("is-active", b.dataset.mode === mode || (mode.startsWith("beac_") && b.dataset.mode === "beac_2026"))
+    );
+    document.querySelectorAll(".prop-btn").forEach(b =>
+      b.classList.toggle("is-active", b.dataset.prop === mode)
+    );
+    applyMapState(true);
+  }
+
+  document.querySelectorAll(".map-controls button").forEach(btn => {
+    btn.addEventListener("click", () => setLayerMode(btn.dataset.mode));
+  });
+  document.querySelectorAll(".prop-btn").forEach(btn => {
+    btn.addEventListener("click", () => setLayerMode(btn.dataset.prop));
+  });
+  const BERKLEY_CITY_BOUNDS = [
+    [-83.2065, 42.4872],
+    [-83.1580, 42.5112]
+  ];
+  function orientToBerkley() {
+    if (!mlMap || currentBase === "svg") return;
+    const pad = window.matchMedia("(max-width: 959px)").matches ? 24 : 42;
+    mlMap.fitBounds(BERKLEY_CITY_BOUNDS, {
+      padding: pad,
+      duration: 650,
+      maxZoom: 14.6,
+      bearing: 0,
+      pitch: 0
+    });
+  }
+  document.querySelectorAll(".basemap-switch button[data-base]").forEach(btn => {
+    btn.addEventListener("click", () => setBasemap(btn.dataset.base));
+  });
+  const recenterBtn = document.getElementById("recenter-berkley");
+  if (recenterBtn) recenterBtn.addEventListener("click", orientToBerkley);
+
+  document.querySelectorAll(".step-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const targetId = btn.dataset.jump;
+      suppressObserverUntil = Date.now() + 800;
+      layerMode = "sync";
+      document.querySelectorAll(".map-controls button").forEach(b =>
+        b.classList.toggle("is-active", b.dataset.mode === "sync")
+      );
+      setActiveChapter(targetId, true);
+      document.getElementById(targetId).scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    if (Date.now() < suppressObserverUntil) return;
+    const visible = entries
+      .filter(e => e.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+    if (visible.length) {
+      const nextId = visible[0].target.id;
+      if (nextId !== activeChapterId) {
+        setActiveChapter(nextId, true);
+      }
+    }
+  }, { rootMargin: "-25% 0px -45% 0px", threshold: [0.1, 0.35, 0.6] });
+
+  document.querySelectorAll(".chapter").forEach(ch => observer.observe(ch));
+
+  // Floating intersection card
+  const siteCard = document.getElementById("site-card");
+  function renderSiteCardCapture(site, cap) {
+    const img = document.getElementById("sc-img");
+    img.src = cap.image;
+    img.alt = `${site.name} — ${cap.label}`;
+    document.getElementById("sc-cap").textContent = `${cap.label}: ${cap.caption}`;
+    document.getElementById("sc-svlink").href = cap.sv_url;
+    document.querySelectorAll("#sc-tabs button").forEach(b =>
+      b.classList.toggle("is-active", b.dataset.date === cap.date)
+    );
+  }
+
+  function selectSite(siteId, panTo = true) {
+    const site = SITES[siteId];
+    if (!site) return;
+    selectedSiteId = siteId;
+    const pill = document.getElementById("sc-pill");
+    pill.className = `pill pill-${site.status}`;
+    pill.textContent = STATUS_SHORT[site.status];
+    document.getElementById("sc-title").textContent = site.name;
+    document.getElementById("sc-sub").textContent = site.subtitle;
+    document.getElementById("sc-window").textContent = site.window;
+
+    const tabs = document.getElementById("sc-tabs");
+    tabs.innerHTML = "";
+    site.captures.forEach(cap => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = cap.label;
+      b.dataset.date = cap.date;
+      b.addEventListener("click", () => renderSiteCardCapture(site, cap));
+      tabs.appendChild(b);
+    });
+
+    renderSiteCardCapture(site, site.captures[0]);
+    siteCard.classList.add("is-open");
+    applyMapState(false);
+
+    if (panTo && mlMap && currentBase !== "svg") {
+      mlMap.flyTo({ center: [site.lng, site.lat], zoom: Math.max(mlMap.getZoom(), 15), duration: 550 });
+    }
+  }
+
+  document.getElementById("sc-close").addEventListener("click", () => {
+    selectedSiteId = null;
+    siteCard.classList.remove("is-open");
+    applyMapState(false);
+  });
+
+  document.querySelectorAll("[data-focus-site]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      selectSite(btn.dataset.focusSite, true);
+      if (window.matchMedia("(max-width: 959px)").matches) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+  });
+
+  // Inline before/after photo switchers
+  const BADGE_TEXT = {
+    present: "Sign standing",
+    removed: "Sign removed",
+    no_sign: "No bike route sign",
+    never_signed: "No bike route sign",
+    unsigned: "No bike route sign",
+    absent: "No bike lane",
+    bikelane: "Bike lanes striped"
+  };
+
+  document.querySelectorAll(".inline-photo").forEach(fig => {
+    const img = fig.querySelector("img");
+    const badge = fig.querySelector(".photo-badge");
+    const capText = fig.querySelector(".cap-text");
+    const extLink = fig.querySelector(".sv-ext-link");
+    const zoomBtn = fig.querySelector(".photo-zoom-btn");
+
+    fig.querySelectorAll(".photo-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        fig.querySelectorAll(".photo-tab").forEach(t => {
+          t.classList.remove("is-active");
+          t.setAttribute("aria-pressed", "false");
+        });
+        tab.classList.add("is-active");
+        tab.setAttribute("aria-pressed", "true");
+        img.src = tab.dataset.img;
+        img.alt = `${fig.dataset.switcher} — ${tab.textContent}`;
+        badge.className = `photo-badge st-${tab.dataset.status}`;
+        badge.textContent = BADGE_TEXT[tab.dataset.status] || tab.dataset.status;
+        capText.textContent = tab.dataset.cap;
+        extLink.href = tab.dataset.url;
+      });
+    });
+
+    const openFromFig = () => openLightbox(img.src, capText.textContent, extLink.href);
+    img.addEventListener("click", openFromFig);
+    zoomBtn.addEventListener("click", openFromFig);
+  });
+
+  document.querySelectorAll("[data-open-exhibit]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      openLightbox(
+        btn.dataset.img,
+        btn.dataset.cap,
+        btn.dataset.url,
+        btn.dataset.linkLabel || "View source ↗"
+      );
+    });
+  });
+
+  // Lightbox
+  const lightbox = document.getElementById("lightbox");
+  function openLightbox(src, caption, url, linkLabel) {
+    document.getElementById("lb-img").src = src;
+    document.getElementById("lb-img").alt = caption;
+    document.getElementById("lb-cap").textContent = caption;
+    const lbLink = document.getElementById("lb-link");
+    if (url) {
+      lbLink.href = url;
+      lbLink.textContent = linkLabel || "Open in Google Street View ↗";
+      lbLink.style.display = "";
+    } else {
+      lbLink.style.display = "none";
+    }
+    lightbox.classList.add("is-open");
+  }
+  function closeLightbox() {
+    lightbox.classList.remove("is-open");
+  }
+  document.getElementById("sc-img").addEventListener("click", () => {
+    openLightbox(
+      document.getElementById("sc-img").src,
+      `${document.getElementById("sc-title").textContent} — ${document.getElementById("sc-cap").textContent}`,
+      document.getElementById("sc-svlink").href
+    );
+  });
+  document.getElementById("lb-close").addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+
+  setActiveChapter(CHAPTERS[0].id, true);
+})();
+</script>
+</body>
+</html>
